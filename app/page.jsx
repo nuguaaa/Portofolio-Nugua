@@ -22,7 +22,6 @@ import {
   MessageCircle,
   Moon,
   Palette,
-  Send,
   Server,
   Sparkles,
   Sun,
@@ -62,6 +61,7 @@ const OfficialReflectiveCard = dynamic(() => import('@/components/ReflectiveCard
 const OfficialDock = dynamic(() => import('@/components/Dock'), { ssr: false });
 const GooeyNav = dynamic(() => import('@/components/GooeyNav'), { ssr: false });
 const Folder = dynamic(() => import('@/components/Folder'), { ssr: false });
+const FoldSend = dynamic(() => import('@/components/FoldSend'), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -1030,22 +1030,29 @@ export default function HomePage() {
                       />
                     </div>
 
-                    <BorderGlow
-                      backgroundColor="#1d4ed8"
-                      glowColor="205 95 65"
-                      colors={['#38bdf8', '#60a5fa', '#2563eb']}
-                      borderRadius={10}
-                      glowRadius={20}
-                      className="inline-block"
-                    >
-                      <button
-                        type="submit"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold cursor-pointer"
-                      >
-                        <Send className="w-4 h-4" />
-                        <span>{t.contact.formSend}</span>
-                      </button>
-                    </BorderGlow>
+                    <div className="pt-1">
+                      <FoldSend
+                        label={t.contact.formSend}
+                        pendingLabel={lang === 'id' ? 'Mengirim...' : lang === 'de' ? 'Wird gesendet...' : 'Sending...'}
+                        successLabel={lang === 'id' ? 'Terkirim!' : lang === 'de' ? 'Gesendet!' : 'Sent!'}
+                        retryLabel={lang === 'id' ? 'Lengkapi form dulu' : lang === 'de' ? 'Formular ausfüllen' : 'Fill form first'}
+                        background="#1d4ed8"
+                        color="#ffffff"
+                        successColor="#38bdf8"
+                        width={220}
+                        height={46}
+                        radius={10}
+                        onSend={async () => {
+                          if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
+                            throw new Error('Incomplete form');
+                          }
+                          const text = encodeURIComponent(
+                            `Halo ${PROFILE.brand}, saya ${formState.name} (${formState.email}).\n\n${formState.message}`
+                          );
+                          window.open(`${PROFILE.whatsappUrl}?text=${text}`, '_blank', 'noopener,noreferrer');
+                        }}
+                      />
+                    </div>
                   </form>
                 </SpotlightCard>
               </ScrollReveal>
