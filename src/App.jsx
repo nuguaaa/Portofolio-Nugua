@@ -21,12 +21,13 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import BlurText from './components/reactbits/BlurText';
 import DecryptedText from './components/reactbits/DecryptedText';
 import FloatingDock from './components/reactbits/FloatingDock';
+import InteractiveText from './components/reactbits/InteractiveText';
 import LanyardCard from './components/reactbits/LanyardCard';
 import LogoLoop from './components/reactbits/LogoLoop';
 import Magnet from './components/reactbits/Magnet';
+import ParticlesBackground from './components/reactbits/ParticlesBackground';
 import PixelCard from './components/reactbits/PixelCard';
 import ReflectiveCard from './components/reactbits/ReflectiveCard';
 import SpotlightCard from './components/reactbits/SpotlightCard';
@@ -250,7 +251,7 @@ export default function App() {
       <main id="top" className="pt-16 pb-16">
         {/* ================= HERO SECTION ================= */}
         <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
-          <SquaresBackground />
+          <ParticlesBackground />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
             <div className="lg:col-span-7 space-y-6 pointer-events-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
@@ -263,7 +264,7 @@ export default function App() {
                   {t.hero.greeting} <span className="text-slate-900 dark:text-white font-semibold">{PROFILE.name}</span> — {t.hero.role}
                 </p>
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                  <BlurText text={t.hero.headline} />
+                  <InteractiveText text={t.hero.headline} />
                 </h1>
               </div>
 
@@ -598,8 +599,10 @@ export default function App() {
         </section>
 
         {/* ================= CONTACT SECTION ================= */}
-        <section id="contact" className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <SpotlightCard className="p-6 sm:p-10">
+        <section id="contact" className="relative overflow-hidden">
+          <SquaresBackground />
+          <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 pointer-events-none">
+            <SpotlightCard className="p-6 sm:p-10 pointer-events-auto">
             <div className="mb-6">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {t.contact.heading}
@@ -687,6 +690,7 @@ export default function App() {
               </button>
             </form>
           </SpotlightCard>
+          </div>
         </section>
       </main>
 

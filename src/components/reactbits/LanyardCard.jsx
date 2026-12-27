@@ -3,7 +3,8 @@ import { RotateCw, ShieldCheck } from 'lucide-react';
 
 /**
  * Interactive Physics Lanyard ID Badge (ReactBits Lanyard-inspired).
- * Supports pointer drag, spring-pendulum swing physics, throw momentum, and click-to-flip.
+ * Features #111111 woven strap, silver metal clasp/ring, glossy card finish,
+ * gentle breeze sway, drag-to-swing physics, and click-to-flip.
  */
 export default function LanyardCard({
   photoUrl,
@@ -11,19 +12,18 @@ export default function LanyardCard({
   role,
   location,
   githubHandle,
-  hintText = 'Drag to swing • Click to flip',
+  hintText = 'Try dragging • Click to flip',
 }) {
-  const containerRef = useRef(null);
   const [flipped, setFlipped] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [pose, setPose] = useState({ x: 0, y: 0, angle: -2, tiltX: 0, tiltY: 0 });
+  const [pose, setPose] = useState({ x: 0, y: 0, angle: -1.5, tiltX: 0, tiltY: 0 });
 
   const stateRef = useRef({
     x: 0,
-    y: 0,
+    y: -18,
     vx: 0,
     vy: 0,
-    angle: -2,
+    angle: -1.5,
     vAngle: 0,
     dragging: false,
     dragStartX: 0,
@@ -31,6 +31,7 @@ export default function LanyardCard({
     originX: 0,
     originY: 0,
     movedDistance: 0,
+    t: 0,
   });
 
   useEffect(() => {
@@ -43,16 +44,19 @@ export default function LanyardCard({
 
     const tick = () => {
       const s = stateRef.current;
+      s.t += 0.025;
+
       if (!s.dragging) {
-        const ax = -stiffness * s.x;
+        // Subtle ambient breeze force
+        const breezeX = Math.sin(s.t) * 0.14;
+        const ax = -stiffness * s.x + breezeX;
         const ay = -stiffness * s.y;
         s.vx = (s.vx + ax) * damping;
         s.vy = (s.vy + ay) * damping;
         s.x += s.vx;
         s.y += s.vy;
 
-        // Pendulum angle coupled to horizontal velocity & position
-        const targetAngle = Math.max(-24, Math.min(24, -s.x * 0.18 + s.vx * 0.8));
+        const targetAngle = Math.max(-24, Math.min(24, -s.x * 0.18 + s.vx * 0.85));
         const aAngle = (targetAngle - s.angle) * 0.12;
         s.vAngle = (s.vAngle + aAngle) * 0.86;
         s.angle += s.vAngle;
@@ -63,7 +67,7 @@ export default function LanyardCard({
         y: s.y,
         angle: s.angle,
         tiltX: Math.max(-14, Math.min(14, -s.y * 0.12)),
-        tiltY: Math.max(-18, Math.min(18, s.x * 0.14)),
+        tiltY: Math.max(-18, Math.min(18, s.x * 0.15)),
       });
 
       rafId = requestAnimationFrame(tick);
@@ -91,8 +95,8 @@ export default function LanyardCard({
     const dx = e.clientX - s.dragStartX;
     const dy = e.clientY - s.dragStartY;
     s.movedDistance = Math.hypot(dx, dy);
-    const nextX = Math.max(-110, Math.min(110, s.originX + dx));
-    const nextY = Math.max(-60, Math.min(90, s.originY + dy));
+    const nextX = Math.max(-115, Math.min(115, s.originX + dx));
+    const nextY = Math.max(-60, Math.min(95, s.originY + dy));
     s.vx = nextX - s.x;
     s.vy = nextY - s.y;
     s.x = nextX;
@@ -109,56 +113,54 @@ export default function LanyardCard({
     }
   };
 
-  // SVG strap curve from top anchor (140, 0) to card clip (140 + pose.x, 76 + pose.y)
-  const endX = 140 + pose.x * 0.7;
+  const endX = 140 + pose.x * 0.72;
   const endY = 74 + pose.y * 0.55;
   const ctrlX = 140 + pose.x * 0.25;
   const ctrlY = 38 + pose.y * 0.2;
 
   return (
-    <div ref={containerRef} className="relative flex flex-col items-center select-none">
-      {/* Top Anchor & Dynamic Woven Strap */}
+    <div className="relative flex flex-col items-center select-none">
+      {/* Top Anchor & #111111 Woven Strap + Silver Metal Clasp */}
       <div className="relative w-[280px] h-[78px] pointer-events-none z-20">
         <svg viewBox="0 0 280 80" className="w-full h-full overflow-visible">
-          <defs>
-            <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#059669" />
-              <stop offset="50%" stopColor="#10b981" />
-              <stop offset="100%" stopColor="#047857" />
-            </linearGradient>
-          </defs>
-          {/* Anchor Pin */}
-          <circle cx="140" cy="6" r="5" fill="#334155" stroke="#10b981" strokeWidth="2" />
-          {/* Woven Strap */}
+          <circle cx="140" cy="6" r="5" fill="#111111" stroke="#cbd5e1" strokeWidth="2" />
           <path
             d={`M 140 8 Q ${ctrlX} ${ctrlY} ${endX} ${endY}`}
             fill="none"
-            stroke="url(#strapGrad)"
-            strokeWidth="16"
+            stroke="#111111"
+            strokeWidth="18"
             strokeLinecap="round"
           />
           <path
             d={`M 140 8 Q ${ctrlX} ${ctrlY} ${endX} ${endY}`}
             fill="none"
-            stroke="rgba(255,255,255,0.22)"
+            stroke="rgba(255,255,255,0.16)"
             strokeWidth="2"
-            strokeDasharray="4 4"
+            strokeDasharray="3 4"
           />
-          {/* Metal Clasp */}
+          {/* Silver Metal Clasp & Ring */}
           <rect
-            x={endX - 11}
-            y={endY - 6}
-            width="22"
+            x={endX - 12}
+            y={endY - 7}
+            width="24"
             height="14"
             rx="4"
-            fill="#94a3b8"
-            stroke="#1e293b"
+            fill="#cbd5e1"
+            stroke="#475569"
             strokeWidth="1.5"
+          />
+          <circle
+            cx={endX}
+            cy={endY + 9}
+            r="6"
+            fill="none"
+            stroke="#cbd5e1"
+            strokeWidth="2.5"
           />
         </svg>
       </div>
 
-      {/* Hanging 3D Flippable ID Badge */}
+      {/* Hanging 3D Glossy ID Badge */}
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -170,7 +172,7 @@ export default function LanyardCard({
           perspective: '1000px',
           touchAction: 'none',
         }}
-        className={`relative -mt-2 w-[264px] h-[356px] ${
+        className={`relative -mt-1 w-[268px] h-[364px] ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -183,35 +185,35 @@ export default function LanyardCard({
             }deg)`,
           }}
         >
-          {/* FRONT SIDE */}
+          {/* FRONT SIDE (Glossy White ReactBits Lanyard Style) */}
           <div
             style={{ backfaceVisibility: 'hidden' }}
-            className="absolute inset-0 rounded-2xl border border-slate-300 dark:border-slate-700 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 text-white p-4 shadow-2xl overflow-hidden flex flex-col justify-between"
+            className="absolute inset-0 rounded-[22px] border border-slate-200 bg-white text-slate-900 p-4 shadow-2xl overflow-hidden flex flex-col justify-between"
           >
-            {/* Specular Sheen */}
+            {/* Glossy Specular Highlight */}
             <div
-              className="pointer-events-none absolute inset-0 opacity-30"
+              className="pointer-events-none absolute inset-0 opacity-45"
               style={{
-                background: `radial-gradient(circle at ${50 + pose.x * 0.35}% ${
-                  30 + pose.y * 0.35
-                }%, rgba(16,185,129,0.45), transparent 60%)`,
+                background: `radial-gradient(circle at ${50 + pose.x * 0.4}% ${
+                  25 + pose.y * 0.4
+                }%, rgba(255,255,255,0.9), rgba(16,185,129,0.08) 45%, transparent 70%)`,
               }}
             />
 
-            {/* Badge Slot & Header */}
+            {/* Slot & @handle */}
             <div className="relative z-10">
-              <div className="mx-auto w-12 h-2 rounded-full bg-slate-800 border border-slate-700 mb-3" />
-              <div className="flex items-center justify-between text-[11px] font-mono-code text-emerald-400">
-                <span className="inline-flex items-center gap-1">
+              <div className="mx-auto w-12 h-2.5 rounded-full bg-slate-200 border border-slate-300 mb-2.5" />
+              <div className="flex items-center justify-between text-[11px] font-mono-code">
+                <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   DEV PASS
                 </span>
-                <span className="text-slate-400">#NUGUA-26</span>
+                <span className="text-slate-500 font-medium">@{githubHandle}</span>
               </div>
             </div>
 
-            {/* Photo */}
-            <div className="relative z-10 mx-auto w-36 h-40 rounded-xl overflow-hidden border-2 border-emerald-500/60 shadow-lg bg-slate-800">
+            {/* Portrait Photo */}
+            <div className="relative z-10 mx-auto w-40 h-44 rounded-xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
               <img
                 src={photoUrl}
                 alt={name}
@@ -221,17 +223,17 @@ export default function LanyardCard({
             </div>
 
             {/* Identity */}
-            <div className="relative z-10 text-center space-y-1">
-              <h3 className="font-display font-bold text-base tracking-tight text-white">
+            <div className="relative z-10 text-center space-y-0.5">
+              <h3 className="font-display font-bold text-base tracking-tight text-slate-900">
                 {name}
               </h3>
-              <p className="text-xs font-medium text-emerald-400">{role}</p>
-              <p className="text-[11px] text-slate-400">{location}</p>
+              <p className="text-xs font-semibold text-emerald-700">{role}</p>
+              <p className="text-[11px] text-slate-500">{location}</p>
             </div>
 
-            <div className="relative z-10 flex items-center justify-between pt-2 border-t border-slate-800 text-[10px] font-mono-code text-slate-400">
-              <span>@{githubHandle}</span>
-              <span className="inline-flex items-center gap-1 text-emerald-400">
+            <div className="relative z-10 flex items-center justify-between pt-2 border-t border-slate-200 text-[10px] font-mono-code text-slate-500">
+              <span>#NUGUA-2026</span>
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
                 <RotateCw className="w-3 h-3" />
                 FLIP
               </span>
@@ -244,10 +246,10 @@ export default function LanyardCard({
               backfaceVisibility: 'hidden',
               transform: 'rotateY(180deg)',
             }}
-            className="absolute inset-0 rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-slate-950 via-[#0d1624] to-slate-900 text-white p-5 shadow-2xl flex flex-col justify-between"
+            className="absolute inset-0 rounded-[22px] border border-slate-700 bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#090d16] text-white p-5 shadow-2xl flex flex-col justify-between"
           >
             <div>
-              <div className="mx-auto w-12 h-2 rounded-full bg-slate-800 border border-slate-700 mb-4" />
+              <div className="mx-auto w-12 h-2.5 rounded-full bg-slate-800 border border-slate-700 mb-4" />
               <p className="text-[11px] font-mono-code uppercase tracking-wider text-emerald-400 mb-1">
                 Verified Profile
               </p>
