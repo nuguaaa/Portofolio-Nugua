@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "repository": {
     "type": "git",
@@ -21,11 +21,17 @@
   },
   "homepage": "https://github.com/nuguaaa/Portofolio-Nugua#readme",
   "dependencies": {
+    "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
+    "matter-js": "^0.20.0",
+    "next": "^16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.180.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",

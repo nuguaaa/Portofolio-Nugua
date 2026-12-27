@@ -1,3 +1,6 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
@@ -21,17 +24,17 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import DecryptedText from './components/reactbits/DecryptedText';
-import FloatingDock from './components/reactbits/FloatingDock';
-import InteractiveText from './components/reactbits/InteractiveText';
-import LanyardCard from './components/reactbits/LanyardCard';
-import LogoLoop from './components/reactbits/LogoLoop';
-import Magnet from './components/reactbits/Magnet';
-import ParticlesBackground from './components/reactbits/ParticlesBackground';
-import PixelCard from './components/reactbits/PixelCard';
-import ReflectiveCard from './components/reactbits/ReflectiveCard';
-import SpotlightCard from './components/reactbits/SpotlightCard';
-import SquaresBackground from './components/reactbits/SquaresBackground';
+
+import PixelCard from '@/components/PixelCard';
+import SpotlightCard from '@/components/SpotlightCard';
+import DecryptedText from '@/src/components/reactbits/DecryptedText';
+import FloatingDock from '@/src/components/reactbits/FloatingDock';
+import InteractiveText from '@/src/components/reactbits/InteractiveText';
+import LogoLoop from '@/src/components/reactbits/LogoLoop';
+import Magnet from '@/src/components/reactbits/Magnet';
+import ParticlesBackground from '@/src/components/reactbits/ParticlesBackground';
+import ReflectiveCard from '@/src/components/reactbits/ReflectiveCard';
+import SquaresBackground from '@/src/components/reactbits/SquaresBackground';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -41,7 +44,11 @@ import {
   PROJECTS,
   SKILL_GROUPS,
   UI_TEXT,
-} from './data/portfolioData';
+} from '@/src/data/portfolioData';
+
+const Lanyard = dynamic(() => import('@/components/Lanyard'), { ssr: false });
+const TechText = dynamic(() => import('@/components/TechText'), { ssr: false });
+const FallingText = dynamic(() => import('@/components/FallingText'), { ssr: false });
 
 const LANG_OPTIONS = [
   { code: 'id', label: 'ID' },
@@ -65,7 +72,7 @@ function LinkedinIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export default function App() {
+export default function HomePage() {
   const [lang, setLang] = useState('id');
   const [dark, setDark] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -252,7 +259,7 @@ export default function App() {
         {/* ================= HERO SECTION ================= */}
         <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
           <ParticlesBackground />
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
             <div className="lg:col-span-7 space-y-6 pointer-events-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -300,7 +307,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   {PROFILE.location}
@@ -326,15 +333,34 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center lg:justify-end pointer-events-auto">
-              <LanyardCard
-                photoUrl={PROFILE.avatarUrl}
-                name={PROFILE.name}
-                role={t.hero.role}
-                location={PROFILE.location}
-                githubHandle={PROFILE.githubHandle}
-                hintText={t.hero.lanyardHint}
-              />
+            {/* Official ReactBits 3D Lanyard (Three.js) */}
+            <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
+              <div className="w-full h-[460px] sm:h-[520px]">
+                <Lanyard
+                  frontImage={PROFILE.avatarUrl}
+                  backImage="/assets/profile.jpg"
+                  imageFit="cover"
+                  cardColor="#ffffff"
+                  orientation="portrait"
+                  finish="glossy"
+                  cornerRadius={0.3}
+                  size={0.62}
+                  anchor="center"
+                  strapLength={0.5}
+                  strapColor="#111111"
+                  strapWidth={0.65}
+                  metal="silver"
+                  gravity={1}
+                  damping={0.5}
+                  elasticity={0.5}
+                  breeze={0.5}
+                  interactive
+                  intro
+                />
+              </div>
+              <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 -mt-4">
+                {t.hero.lanyardHint}
+              </p>
             </div>
           </div>
         </section>
@@ -343,6 +369,29 @@ export default function App() {
         <section className="border-b border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2">
             <LogoLoop items={allTechs} />
+          </div>
+        </section>
+
+        {/* ================= INTERACTIVE TECH TEXT SHOWCASE ================= */}
+        <section className="border-b border-slate-200 dark:border-slate-800/80">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <div className="w-full h-[140px] sm:h-[180px] relative">
+              <TechText
+                text="NUGUA.DEV"
+                fontWeight={700}
+                fontSize={110}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                intro="none"
+                clickKick
+                guides={false}
+                letterSpacing={-0.04}
+                color={dark ? '#e2e8f0' : '#0f172a'}
+                accentColor="#10b981"
+              />
+            </div>
           </div>
         </section>
 
@@ -444,7 +493,15 @@ export default function App() {
 
             <div className="space-y-5">
               {EXPERIENCES.map((exp, idx) => (
-                <SpotlightCard key={idx} className="p-6">
+                <SpotlightCard
+                  key={idx}
+                  theme={dark ? 'dark' : 'light'}
+                  spotlightColor={dark ? '#10b981' : '#059669'}
+                  intensity={0.14}
+                  spotlightSize={260}
+                  borderGlow={0.65}
+                  className="p-6 rounded-xl"
+                >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                     <div>
                       <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
@@ -469,7 +526,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= PROJECTS SECTION ================= */}
+        {/* ================= PROJECTS SECTION (Official ReactBits PixelCard) ================= */}
         <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -507,55 +564,76 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProjects.map((project) => (
-              <PixelCard key={project.id} className="p-6 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-mono-code text-xs text-emerald-700 dark:text-emerald-400">
-                      {project.year}
-                    </span>
-                    <span className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase">
-                      {project.category}
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                    {project.summary[lang]}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono-code text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300"
-                      >
-                        {tech}
+              <PixelCard
+                key={project.id}
+                colors={dark ? ['#f8fafc', '#10b981', '#cbd5e1'] : ['#18181b', '#059669', '#52525b']}
+                glowColor={dark ? '#10b981' : '#059669'}
+                shape="square"
+                origin="center"
+                gap={5}
+                pixelSize={2}
+                speed={35}
+                revealDuration={600}
+                spotlight={0.5}
+                glow={0.5}
+                opacity={0.35}
+                fade={0.7}
+                trigger="hover"
+                radius={20}
+                clickPulse
+                theme={dark ? 'dark' : 'light'}
+                className="w-full h-full min-h-[300px]"
+              >
+                <div className="p-6 flex flex-col justify-between h-full w-full">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="font-mono-code text-xs text-emerald-700 dark:text-emerald-400">
+                        {project.year}
                       </span>
-                    ))}
+                      <span className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase">
+                        {project.category}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                      {project.summary[lang]}
+                    </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>{t.projects.viewRepo}</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
+                  <div>
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono-code text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
-                    >
-                      {t.projects.viewDetail} &rarr;
-                    </button>
+                    <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>{t.projects.viewRepo}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                      >
+                        {t.projects.viewDetail} &rarr;
+                      </button>
+                    </div>
                   </div>
                 </div>
               </PixelCard>
@@ -563,7 +641,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= SKILLS SECTION ================= */}
+        {/* ================= SKILLS SECTION + FALLING TEXT ================= */}
         <section id="skills" className="border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="mb-10">
@@ -576,9 +654,17 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
               {SKILL_GROUPS.map((group) => (
-                <SpotlightCard key={group.key} className="p-6">
+                <SpotlightCard
+                  key={group.key}
+                  theme={dark ? 'dark' : 'light'}
+                  spotlightColor={dark ? '#10b981' : '#059669'}
+                  intensity={0.14}
+                  spotlightSize={260}
+                  borderGlow={0.65}
+                  className="p-6 rounded-xl"
+                >
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4">
                     {t.skills.groups[group.key]}
                   </h3>
@@ -595,101 +681,123 @@ export default function App() {
                 </SpotlightCard>
               ))}
             </div>
+
+            {/* Interactive FallingText Playground */}
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0f1623] p-4 h-[170px] relative overflow-hidden">
+              <FallingText
+                text="React Next.js Tailwind Laravel PHP MySQL Python Swift Git"
+                highlightWords={['React', 'Next.js', 'Laravel', 'Tailwind']}
+                trigger="hover"
+                variant="tile"
+                split="words"
+                gravity={0.85}
+                bounciness={0.35}
+                theme={dark ? 'dark' : 'light'}
+                fontSize="1rem"
+              />
+            </div>
           </div>
         </section>
 
-        {/* ================= CONTACT SECTION ================= */}
+        {/* ================= CONTACT SECTION (Squares Background + SpotlightCard) ================= */}
         <section id="contact" className="relative overflow-hidden">
           <SquaresBackground />
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 pointer-events-none">
-            <SpotlightCard className="p-6 sm:p-10 pointer-events-auto">
-            <div className="mb-6">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                {t.contact.heading}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5">
-                {t.contact.sub}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3 mb-8">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-semibold hover:border-emerald-500/60 transition-colors cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <Check className="w-4 h-4 text-emerald-500" />
-                ) : (
-                  <Copy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                )}
-                <span>{copiedEmail ? t.contact.copied : PROFILE.email}</span>
-              </button>
-
-              <a
-                href={PROFILE.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{t.contact.chatWa} ({PROFILE.whatsapp})</span>
-              </a>
-            </div>
-
-            <form onSubmit={handleFormSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                    {t.contact.formName}
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={formState.name}
-                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                    {t.contact.formEmail}
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={formState.email}
-                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
-                </div>
+            <SpotlightCard
+              theme={dark ? 'dark' : 'light'}
+              spotlightColor={dark ? '#10b981' : '#059669'}
+              intensity={0.16}
+              spotlightSize={280}
+              borderGlow={0.7}
+              className="p-6 sm:p-10 rounded-2xl pointer-events-auto"
+            >
+              <div className="mb-6">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  {t.contact.heading}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5">
+                  {t.contact.sub}
+                </p>
               </div>
 
-              <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  {t.contact.formMessage}
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  required
-                  value={formState.message}
-                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
-                />
+              <div className="flex flex-wrap gap-3 mb-8">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-semibold hover:border-emerald-500/60 transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <Check className="w-4 h-4 text-emerald-500" />
+                  ) : (
+                    <Copy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  )}
+                  <span>{copiedEmail ? t.contact.copied : PROFILE.email}</span>
+                </button>
+
+                <a
+                  href={PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>{t.contact.chatWa} ({PROFILE.whatsapp})</span>
+                </a>
               </div>
 
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                <span>{t.contact.formSend}</span>
-              </button>
-            </form>
-          </SpotlightCard>
+              <form onSubmit={handleFormSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      {t.contact.formName}
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={formState.name}
+                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      {t.contact.formEmail}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formState.email}
+                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    {t.contact.formMessage}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    value={formState.message}
+                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>{t.contact.formSend}</span>
+                </button>
+              </form>
+            </SpotlightCard>
           </div>
         </section>
       </main>
@@ -699,7 +807,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <p>
             &copy; {new Date().getFullYear()} {PROFILE.name}. {t.footer.rights}{' '}
-            <span className="hidden sm:inline">&bull; {t.footer.builtWith}</span>
+            <span className="hidden sm:inline">&bull; Next.js &amp; React Bits</span>
           </p>
           <div className="flex items-center gap-4">
             <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-emerald-500 transition-colors">
