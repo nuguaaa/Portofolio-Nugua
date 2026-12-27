@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   GraduationCap,
+  Home,
   Layers,
   Mail,
   MapPin,
@@ -21,9 +22,15 @@ import {
   X,
 } from 'lucide-react';
 import BlurText from './components/reactbits/BlurText';
-import DotGrid from './components/reactbits/DotGrid';
+import DecryptedText from './components/reactbits/DecryptedText';
+import FloatingDock from './components/reactbits/FloatingDock';
+import LanyardCard from './components/reactbits/LanyardCard';
+import LogoLoop from './components/reactbits/LogoLoop';
 import Magnet from './components/reactbits/Magnet';
+import PixelCard from './components/reactbits/PixelCard';
+import ReflectiveCard from './components/reactbits/ReflectiveCard';
 import SpotlightCard from './components/reactbits/SpotlightCard';
+import SquaresBackground from './components/reactbits/SquaresBackground';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -67,6 +74,22 @@ export default function App() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
 
   const t = UI_TEXT[lang];
+  const allTechs = SKILL_GROUPS.flatMap((g) => g.items);
+  const dockItems = [
+    { label: 'Top', href: '#top', icon: <Home className="w-4 h-4" /> },
+    { label: t.nav.about, href: '#about', icon: <GraduationCap className="w-4 h-4" /> },
+    { label: t.nav.experience, href: '#experience', icon: <Briefcase className="w-4 h-4" /> },
+    { label: t.nav.projects, href: '#projects', icon: <Layers className="w-4 h-4" /> },
+    { label: t.nav.skills, href: '#skills', icon: <Code2 className="w-4 h-4" /> },
+    { label: t.nav.contact, href: '#contact', icon: <Mail className="w-4 h-4" /> },
+    { label: 'GitHub', href: PROFILE.githubUrl, external: true, icon: <GithubIcon className="w-4 h-4" /> },
+    {
+      label: t.nav.downloadCv,
+      href: PROFILE.cvUrl,
+      download: 'CV_Andi_Muhammad_Nugua.pdf',
+      icon: <Download className="w-4 h-4" />,
+    },
+  ];
 
   useEffect(() => {
     const root = document.documentElement;
@@ -224,15 +247,15 @@ export default function App() {
         )}
       </header>
 
-      <main id="top" className="pt-16">
+      <main id="top" className="pt-16 pb-16">
         {/* ================= HERO SECTION ================= */}
         <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
-          <DotGrid className="text-slate-400 dark:text-slate-500" />
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-6">
+          <SquaresBackground />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pointer-events-none">
+            <div className="lg:col-span-7 space-y-6 pointer-events-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>{t.hero.badge}</span>
+                <DecryptedText text={t.hero.badge} />
               </div>
 
               <div className="space-y-2">
@@ -302,15 +325,23 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="relative w-56 h-56 sm:w-68 sm:h-68 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-900 shadow-lg">
-                <img
-                  src={PROFILE.avatarUrl}
-                  alt={PROFILE.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="lg:col-span-5 flex justify-center lg:justify-end pointer-events-auto">
+              <LanyardCard
+                photoUrl={PROFILE.avatarUrl}
+                name={PROFILE.name}
+                role={t.hero.role}
+                location={PROFILE.location}
+                githubHandle={PROFILE.githubHandle}
+                hintText={t.hero.lanyardHint}
+              />
             </div>
+          </div>
+        </section>
+
+        {/* ================= TECH LOGO LOOP ================= */}
+        <section className="border-b border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2">
+            <LogoLoop items={allTechs} />
           </div>
         </section>
 
@@ -327,7 +358,7 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Bio & Education */}
-            <SpotlightCard className="lg:col-span-7 p-6 sm:p-8">
+            <ReflectiveCard className="lg:col-span-7 p-6 sm:p-8">
               <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
                 <p>{t.about.bio1}</p>
                 <p>{t.about.bio2}</p>
@@ -356,10 +387,10 @@ export default function App() {
                   ))}
                 </div>
               </div>
-            </SpotlightCard>
+            </ReflectiveCard>
 
             {/* Certifications & Organizations */}
-            <SpotlightCard className="lg:col-span-5 p-6 sm:p-8">
+            <ReflectiveCard className="lg:col-span-5 p-6 sm:p-8">
               <div className="space-y-6">
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-3">
@@ -393,7 +424,7 @@ export default function App() {
                   </div>
                 </div>
               </div>
-            </SpotlightCard>
+            </ReflectiveCard>
           </div>
         </section>
 
@@ -475,7 +506,7 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProjects.map((project) => (
-              <SpotlightCard key={project.id} className="p-6 flex flex-col justify-between">
+              <PixelCard key={project.id} className="p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-mono-code text-xs text-emerald-700 dark:text-emerald-400">
@@ -526,7 +557,7 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-              </SpotlightCard>
+              </PixelCard>
             ))}
           </div>
         </section>
@@ -679,6 +710,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* ================= FLOATING DOCK ================= */}
+      <FloatingDock items={dockItems} />
 
       {/* ================= PROJECT DETAIL MODAL ================= */}
       {selectedProject && (

@@ -10,7 +10,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/andimuhammadnugua',
   linkedinHandle: 'andimuhammadnugua',
   cvUrl: '/CV_Andi_Muhammad_Nugua.pdf',
-  avatarUrl: '/assets/profile.jpg',
+  avatarUrl: '/assets/IMG_4555.JPG',
   logoUrl: '/assets/logo.png',
 };
 
@@ -34,6 +34,7 @@ export const UI_TEXT = {
       ctaProjects: 'Lihat Projek',
       ctaCv: 'Unduh CV (PDF)',
       ctaContact: 'Hubungi Saya',
+      lanyardHint: 'Tarik untuk ayun • Klik untuk balik kartu',
     },
     about: {
       heading: 'Tentang & Pendidikan',
@@ -107,6 +108,7 @@ export const UI_TEXT = {
       ctaProjects: 'View Projects',
       ctaCv: 'Download CV (PDF)',
       ctaContact: 'Get in Touch',
+      lanyardHint: 'Drag to swing • Click to flip card',
     },
     about: {
       heading: 'About & Education',
@@ -180,6 +182,7 @@ export const UI_TEXT = {
       ctaProjects: 'Projekte ansehen',
       ctaCv: 'Lebenslauf (PDF)',
       ctaContact: 'Kontakt aufnehmen',
+      lanyardHint: 'Ziehen zum Schwingen • Klicken zum Wenden',
     },
     about: {
       heading: 'Über mich & Ausbildung',
