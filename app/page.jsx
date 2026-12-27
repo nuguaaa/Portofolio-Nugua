@@ -29,14 +29,16 @@ import {
   X,
 } from 'lucide-react';
 
+import AnimatedContent from '@/components/AnimatedContent';
 import BlurText from '@/components/BlurText';
 import BorderGlow from '@/components/BorderGlow';
+import GradientText from '@/components/GradientText';
 import PixelCard from '@/components/PixelCard';
 import RotatingText from '@/components/RotatingText';
 import ShinyText from '@/components/ShinyText';
 import SpotlightCard from '@/components/SpotlightCard';
+import TrueFocus from '@/components/TrueFocus';
 import GlobalMouseGlow from '@/src/components/reactbits/GlobalMouseGlow';
-import LogoLoop from '@/src/components/reactbits/LogoLoop';
 import Magnet from '@/src/components/reactbits/Magnet';
 import ParticlesBackground from '@/src/components/reactbits/ParticlesBackground';
 import ReflectiveCardFallback from '@/src/components/reactbits/ReflectiveCard';
@@ -62,6 +64,9 @@ const OfficialDock = dynamic(() => import('@/components/Dock'), { ssr: false });
 const GooeyNav = dynamic(() => import('@/components/GooeyNav'), { ssr: false });
 const Folder = dynamic(() => import('@/components/Folder'), { ssr: false });
 const FoldSend = dynamic(() => import('@/components/FoldSend'), { ssr: false });
+const FolderFloat = dynamic(() => import('@/components/FolderFloat'), { ssr: false });
+const ScrollExpand = dynamic(() => import('@/components/ScrollExpand'), { ssr: false });
+const OfficialLogoLoop = dynamic(() => import('@/components/LogoLoop'), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -114,8 +119,17 @@ export default function HomePage() {
         return <Palette className="w-3.5 h-3.5 text-indigo-400" />;
     }
   };
-  const allTechs = SKILL_GROUPS.flatMap((g) =>
-    g.items.map((label) => ({ label, icon: getSkillIcon(g.key) }))
+
+  const logoLoopItems = SKILL_GROUPS.flatMap((g) =>
+    g.items.map((label) => ({
+      node: (
+        <span className="inline-flex items-center gap-2 font-mono-code text-xs px-3.5 py-2 rounded-lg border border-[#13203D] bg-[#050A18] text-slate-200 whitespace-nowrap">
+          {getSkillIcon(g.key)}
+          <span>{label}</span>
+        </span>
+      ),
+      title: label,
+    }))
   );
 
   const navItems = [
@@ -192,21 +206,13 @@ export default function HomePage() {
     }
   };
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    const text = encodeURIComponent(
-      `Halo ${PROFILE.brand}, saya ${formState.name} (${formState.email}).\n\n${formState.message}`
-    );
-    window.open(`${PROFILE.whatsappUrl}?text=${text}`, '_blank', 'noopener,noreferrer');
-  };
-
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-[#060B19] dark:text-slate-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-[#02050E] dark:text-slate-100">
       {/* Global Full-Page Mouse Silhouette Glow */}
       <GlobalMouseGlow />
 
       {/* ================= NAVBAR WITH GOOEY NAV ================= */}
-      <header className="fixed top-0 inset-x-0 z-40 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#060B19]/90 backdrop-blur-md">
+      <header className="fixed top-0 inset-x-0 z-40 border-b border-slate-200 dark:border-[#13203D] bg-white/90 dark:bg-[#02050E]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight shrink-0">
             <img src={PROFILE.logoUrl} alt={`${PROFILE.brand} logo`} className="w-8 h-8 rounded-md object-contain" />
@@ -226,9 +232,8 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Language Switcher */}
             <div
-              className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0A1128] p-0.5"
+              className="flex items-center rounded-lg border border-slate-200 dark:border-[#13203D] bg-slate-100 dark:bg-[#050A18] p-0.5"
               role="group"
               aria-label="Language switcher"
             >
@@ -248,18 +253,17 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Theme Toggle */}
             <button
               type="button"
               onClick={() => setDark((prev) => !prev)}
               aria-label="Toggle color theme"
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/50 transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-slate-200 dark:border-[#13203D] text-slate-600 dark:text-slate-300 hover:border-sky-500/50 transition-colors cursor-pointer"
             >
               {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <BorderGlow
-              backgroundColor={dark ? '#0A1128' : '#ffffff'}
+              backgroundColor={dark ? '#050A18' : '#ffffff'}
               glowColor="205 90 60"
               colors={['#38bdf8', '#2563eb', '#1d4ed8']}
               borderRadius={10}
@@ -280,22 +284,22 @@ export default function HomePage() {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-[#13203D] text-slate-600 dark:text-slate-300 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Slide-Down Sidebar Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#060B19] px-4 py-4 space-y-2 text-sm font-medium">
+          <div className="lg:hidden border-t border-slate-200 dark:border-[#13203D] bg-white dark:bg-[#02050E] px-4 py-4 space-y-2 text-sm font-medium">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70"
+                className="block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#080F24]"
               >
                 {item.label}
               </a>
@@ -312,9 +316,9 @@ export default function HomePage() {
         )}
       </header>
 
-      <main id="top" className="relative z-10 pt-16 pb-20">
+      <main id="top" className="relative z-10 pt-16 pb-20 pl-14 md:pl-0">
         {/* ================= HERO SECTION ================= */}
-        <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
+        <section className="relative overflow-hidden border-b border-slate-200 dark:border-[#13203D]">
           <ParticlesBackground />
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
             <div className="lg:col-span-7 space-y-6 pointer-events-auto">
@@ -324,10 +328,16 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
+                <div className="flex flex-wrap items-center gap-2.5 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
                   <span>
                     {t.hero.greeting}{' '}
-                    <span className="text-slate-900 dark:text-white font-semibold">{PROFILE.name}</span> —
+                    <GradientText
+                      colors={['#f8fafc', '#38bdf8', '#2563eb', '#f8fafc']}
+                      animationSpeed={5}
+                      className="font-bold inline-block"
+                    >
+                      {PROFILE.name}
+                    </GradientText>
                   </span>
                   <RotatingText
                     texts={ROLE_ROTATIONS[lang]}
@@ -337,7 +347,7 @@ export default function HomePage() {
                     splitBy="characters"
                   />
                 </div>
-                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
                   <BlurText
                     key={`${lang}-hero-headline`}
                     text={t.hero.headline}
@@ -373,7 +383,7 @@ export default function HomePage() {
                 </Magnet>
 
                 <BorderGlow
-                  backgroundColor={dark ? '#0A1128' : '#ffffff'}
+                  backgroundColor={dark ? '#050A18' : '#ffffff'}
                   glowColor="205 90 60"
                   colors={['#38bdf8', '#2563eb', '#1e40af']}
                   borderRadius={10}
@@ -390,7 +400,7 @@ export default function HomePage() {
                 </BorderGlow>
 
                 <BorderGlow
-                  backgroundColor={dark ? '#0A1128' : '#ffffff'}
+                  backgroundColor={dark ? '#050A18' : '#ffffff'}
                   glowColor="205 90 60"
                   colors={['#38bdf8', '#2563eb', '#1e40af']}
                   borderRadius={10}
@@ -433,72 +443,80 @@ export default function HomePage() {
 
             {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
             <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto max-w-full">
-              <div className="w-full max-w-[310px] flex justify-center">
-              <OfficialReflectiveCard
-                webcam={false}
-                theme={dark ? 'dark' : 'light'}
-                tint="#dbeafe"
-                metalness={0.85}
-                roughness={0.3}
-                blurStrength={6}
-                shine={1}
-                glare={0.5}
-                bevel={3}
-                width={300}
-                height={400}
-                radius={20}
-              >
-                <div className="flex flex-col justify-between h-full w-full">
-                  <div className="flex items-center justify-between text-[11px] font-mono-code">
-                    <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold">
-                      DEV PASS
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-sky-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-                      ACTIVE
-                    </span>
-                  </div>
+              <div className="w-full max-w-[300px] flex justify-center">
+                <OfficialReflectiveCard
+                  webcam={false}
+                  theme={dark ? 'dark' : 'light'}
+                  tint="#dbeafe"
+                  metalness={0.85}
+                  roughness={0.3}
+                  blurStrength={6}
+                  shine={1}
+                  glare={0.5}
+                  bevel={3}
+                  width={300}
+                  height={400}
+                  radius={20}
+                >
+                  <div className="flex flex-col justify-between h-full w-full">
+                    <div className="flex items-center justify-between text-[11px] font-mono-code">
+                      <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold">
+                        DEV PASS
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-sky-400">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+                        ACTIVE
+                      </span>
+                    </div>
 
-                  <div className="mx-auto w-44 h-52 rounded-xl overflow-hidden border border-white/20 shadow-lg my-2">
-                    <img
-                      src={PROFILE.avatarUrl}
-                      alt={PROFILE.name}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
+                    <div className="mx-auto w-40 h-48 rounded-xl overflow-hidden border border-white/20 shadow-lg my-2">
+                      <img
+                        src={PROFILE.avatarUrl}
+                        alt={PROFILE.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
 
-                  <div className="text-center">
-                    <h3 className="font-display font-bold text-base tracking-tight">
-                      {PROFILE.name}
-                    </h3>
-                    <p className="text-xs text-sky-400 font-medium mt-0.5">
-                      {t.hero.role}
-                    </p>
-                    <p className="text-[11px] opacity-70 mt-0.5">{PROFILE.location}</p>
-                  </div>
+                    <div className="text-center">
+                      <h3 className="font-display font-bold text-base tracking-tight">
+                        {PROFILE.name}
+                      </h3>
+                      <p className="text-xs text-sky-400 font-medium mt-0.5">
+                        {t.hero.role}
+                      </p>
+                      <p className="text-[11px] opacity-70 mt-0.5">{PROFILE.location}</p>
+                    </div>
 
-                  <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-white/15 text-[11px] font-mono-code opacity-80">
-                    <span>@{PROFILE.githubHandle}</span>
-                    <span>TELKOM UNIV</span>
+                    <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-white/15 text-[11px] font-mono-code opacity-80">
+                      <span>@{PROFILE.githubHandle}</span>
+                      <span>TELKOM UNIV</span>
+                    </div>
                   </div>
-                </div>
-              </OfficialReflectiveCard>
+                </OfficialReflectiveCard>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ================= TECH LOGO LOOP ================= */}
-        <section className="border-b border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0A1128]/40">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2">
-            <LogoLoop items={allTechs} />
+        {/* ================= OFFICIAL REACTBITS LOGO LOOP ================= */}
+        <section className="border-b border-slate-200 dark:border-[#13203D] bg-white/50 dark:bg-[#050A18]/60">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <OfficialLogoLoop
+              logos={logoLoopItems}
+              speed={75}
+              direction="left"
+              gap={14}
+              pauseOnHover
+              fadeOut
+              fadeOutColor={dark ? '#02050E' : '#f8fafc'}
+            />
           </div>
         </section>
 
         {/* ================= INTERACTIVE TECH TEXT SHOWCASE ================= */}
-        <section className="border-b border-slate-200 dark:border-slate-800/80">
+        <section className="border-b border-slate-200 dark:border-[#13203D]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
-            <div className="w-full h-[88px] sm:h-[130px] md:h-[170px] relative">
+            <div className="w-full h-[88px] sm:h-[130px] md:h-[165px] relative">
               <TechText
                 text="NUGUA.DEV"
                 fontWeight={700}
@@ -522,22 +540,27 @@ export default function HomePage() {
         <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <ScrollReveal>
             <div className="mb-10">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                {t.about.heading}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
+              <TrueFocus
+                sentence={t.about.heading}
+                blurAmount={3}
+                borderColor="#38bdf8"
+                highlightColor="#38bdf8"
+                animationDuration={0.45}
+                pauseBetweenAnimations={1.5}
+              />
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
                 {t.about.sub}
               </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <ReflectiveCardFallback className="lg:col-span-7 p-6 sm:p-8">
+              <ReflectiveCardFallback className="lg:col-span-7 p-6 sm:p-8 !bg-[#050A18] !border-[#13203D]">
                 <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
                   <p>{t.about.bio1}</p>
                   <p>{t.about.bio2}</p>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-[#13203D]">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-2 mb-4">
                     <GraduationCap className="w-4 h-4" />
                     <span>{t.about.eduHeading}</span>
@@ -562,7 +585,7 @@ export default function HomePage() {
                 </div>
               </ReflectiveCardFallback>
 
-              <ReflectiveCardFallback className="lg:col-span-5 p-6 sm:p-8">
+              <ReflectiveCardFallback className="lg:col-span-5 p-6 sm:p-8 !bg-[#050A18] !border-[#13203D]">
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-2 mb-3">
@@ -579,7 +602,7 @@ export default function HomePage() {
                     </ul>
                   </div>
 
-                  <div className="pt-5 border-t border-slate-200 dark:border-slate-800">
+                  <div className="pt-5 border-t border-slate-200 dark:border-[#13203D]">
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-2 mb-3">
                       <Users className="w-4 h-4" />
                       <span>{t.about.orgLabel}</span>
@@ -601,8 +624,33 @@ export default function HomePage() {
           </ScrollReveal>
         </section>
 
+        {/* ================= SCROLL EXPAND SHOWCASE (REQUIRED) ================= */}
+        <section className="border-y border-slate-200 dark:border-[#13203D] bg-[#02050E]">
+          <ScrollExpand
+            src="/assets/profile.jpg"
+            alt={PROFILE.name}
+            title="Full-Stack Engineering"
+            scrollHint="Scroll to expand"
+            useWindowScroll
+            startWidth={52}
+            startHeight={48}
+            startRadius={22}
+            endRadius={0}
+            overlayScrim={0.55}
+          >
+            <div className="max-w-2xl mx-auto px-4 text-center text-white space-y-2">
+              <p className="font-mono-code text-xs uppercase tracking-widest text-sky-400">
+                {PROFILE.location}
+              </p>
+              <p className="text-sm sm:text-base text-slate-200">
+                {t.hero.headline}
+              </p>
+            </div>
+          </ScrollExpand>
+        </section>
+
         {/* ================= MY APPROACH / SINGLE FOLDER WITH 3 PHASE PAPERS ================= */}
-        <section className="border-y border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0A1128]/35">
+        <section className="border-b border-slate-200 dark:border-[#13203D] bg-white/50 dark:bg-[#050A18]/50">
           <ScrollReveal className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="text-center mb-12 sm:mb-14">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-2.5">
@@ -615,15 +663,14 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Single Interactive Folder with 3 Phase Papers */}
               <div className="lg:col-span-5 flex flex-col items-center justify-center pt-12 pb-6 min-h-[260px]">
                 <Folder
                   items={APPROACH_PHASES.map((p) => ({
                     title: `${p.phase}: ${p.title[lang]}`,
                   }))}
                   label="My Approach"
-                  color="#2563eb"
-                  size={1.08}
+                  color="#1d4ed8"
+                  size={1.05}
                   openOn="click"
                   defaultOpen
                   onItemClick={(_, idx) => setActivePhase(idx)}
@@ -631,13 +678,12 @@ export default function HomePage() {
                 />
               </div>
 
-              {/* Active Phase Detail + Phase Tabs */}
               <div className="lg:col-span-7 w-full space-y-4">
                 <div className="flex flex-wrap gap-2">
                   {APPROACH_PHASES.map((item, idx) => (
                     <BorderGlow
                       key={item.phase}
-                      backgroundColor={activePhase === idx ? '#1d4ed8' : dark ? '#0A1128' : '#ffffff'}
+                      backgroundColor={activePhase === idx ? '#1d4ed8' : dark ? '#050A18' : '#ffffff'}
                       glowColor="205 90 60"
                       colors={['#38bdf8', '#2563eb', '#1e40af']}
                       borderRadius={8}
@@ -692,7 +738,7 @@ export default function HomePage() {
         </section>
 
         {/* ================= EXPERIENCE SECTION ================= */}
-        <section id="experience" className="border-b border-slate-200 dark:border-slate-800/80">
+        <section id="experience" className="border-b border-slate-200 dark:border-[#13203D]">
           <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="mb-10">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -706,34 +752,35 @@ export default function HomePage() {
 
             <div className="space-y-5">
               {EXPERIENCES.map((exp, idx) => (
-                <SpotlightCard
-                  key={idx}
-                  theme={dark ? 'dark' : 'light'}
-                  spotlightColor={dark ? '#38bdf8' : '#0284c7'}
-                  intensity={0.14}
-                  spotlightSize={260}
-                  borderGlow={0.65}
-                  className="p-6 rounded-xl"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
-                    <div>
-                      <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
-                        {exp.role[lang]}
-                      </h3>
-                      <p className="text-sm font-medium text-sky-700 dark:text-sky-400">
-                        {exp.company}
-                      </p>
+                <AnimatedContent key={idx} distance={36} duration={0.6} delay={idx * 0.1} once={false}>
+                  <SpotlightCard
+                    theme={dark ? 'dark' : 'light'}
+                    spotlightColor={dark ? '#38bdf8' : '#0284c7'}
+                    intensity={0.14}
+                    spotlightSize={260}
+                    borderGlow={0.65}
+                    className="p-6 rounded-xl"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+                      <div>
+                        <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                          {exp.role[lang]}
+                        </h3>
+                        <p className="text-sm font-medium text-sky-700 dark:text-sky-400">
+                          {exp.company}
+                        </p>
+                      </div>
+                      <span className="font-mono-code text-xs px-2.5 py-1 rounded-md border border-slate-200 dark:border-[#13203D] bg-slate-100 dark:bg-[#050A18] text-slate-700 dark:text-slate-300 self-start">
+                        {exp.period[lang]}
+                      </span>
                     </div>
-                    <span className="font-mono-code text-xs px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#0A1128] text-slate-700 dark:text-slate-300 self-start">
-                      {exp.period[lang]}
-                    </span>
-                  </div>
-                  <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside max-w-prose">
-                    {exp.points[lang].map((point, pIdx) => (
-                      <li key={pIdx}>{point}</li>
-                    ))}
-                  </ul>
-                </SpotlightCard>
+                    <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside max-w-prose">
+                      {exp.points[lang].map((point, pIdx) => (
+                        <li key={pIdx}>{point}</li>
+                      ))}
+                    </ul>
+                  </SpotlightCard>
+                </AnimatedContent>
               ))}
             </div>
           </ScrollReveal>
@@ -762,7 +809,7 @@ export default function HomePage() {
                 ].map(([key, label]) => (
                   <BorderGlow
                     key={key}
-                    backgroundColor={projectFilter === key ? '#1d4ed8' : dark ? '#0A1128' : '#ffffff'}
+                    backgroundColor={projectFilter === key ? '#1d4ed8' : dark ? '#050A18' : '#ffffff'}
                     glowColor="205 90 60"
                     colors={['#38bdf8', '#2563eb', '#1e40af']}
                     borderRadius={8}
@@ -785,87 +832,88 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredProjects.map((project) => (
-                <PixelCard
-                  key={project.id}
-                  colors={dark ? ['#f8fafc', '#38bdf8', '#2563eb'] : ['#1e3a8a', '#0284c7', '#475569']}
-                  glowColor={dark ? '#38bdf8' : '#0284c7'}
-                  shape="square"
-                  origin="center"
-                  gap={5}
-                  pixelSize={2}
-                  speed={35}
-                  revealDuration={600}
-                  spotlight={0.5}
-                  glow={0.5}
-                  opacity={0.35}
-                  fade={0.7}
-                  trigger="hover"
-                  radius={20}
-                  clickPulse
-                  theme={dark ? 'dark' : 'light'}
-                  className="w-full h-full min-h-[300px]"
-                >
-                  <div className="p-6 flex flex-col justify-between h-full w-full">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-mono-code text-xs text-sky-700 dark:text-sky-400">
-                          {project.year}
-                        </span>
-                        <span className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0A1128] text-slate-600 dark:text-slate-300 uppercase">
-                          {project.category}
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                        {project.summary[lang]}
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex flex-wrap gap-1.5 mb-5">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono-code text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-[#0A1128]/90 text-slate-700 dark:text-slate-300"
-                          >
-                            {tech}
+              {filteredProjects.map((project, idx) => (
+                <AnimatedContent key={project.id} distance={30} duration={0.55} delay={idx * 0.06} once={false}>
+                  <PixelCard
+                    colors={dark ? ['#f8fafc', '#38bdf8', '#2563eb'] : ['#1e3a8a', '#0284c7', '#475569']}
+                    glowColor={dark ? '#38bdf8' : '#0284c7'}
+                    shape="square"
+                    origin="center"
+                    gap={5}
+                    pixelSize={2}
+                    speed={35}
+                    revealDuration={600}
+                    spotlight={0.5}
+                    glow={0.5}
+                    opacity={0.35}
+                    fade={0.7}
+                    trigger="hover"
+                    radius={20}
+                    clickPulse
+                    theme={dark ? 'dark' : 'light'}
+                    className="w-full h-full min-h-[300px]"
+                  >
+                    <div className="p-6 flex flex-col justify-between h-full w-full">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="font-mono-code text-xs text-sky-700 dark:text-sky-400">
+                            {project.year}
                           </span>
-                        ))}
+                          <span className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#050A18] text-slate-600 dark:text-slate-300 uppercase">
+                            {project.category}
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
+                          {project.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                          {project.summary[lang]}
+                        </p>
                       </div>
 
-                      <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>{t.projects.viewRepo}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
+                      <div>
+                        <div className="flex flex-wrap gap-1.5 mb-5">
+                          {project.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="font-mono-code text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-[#13203D] bg-slate-50/90 dark:bg-[#050A18]/90 text-slate-700 dark:text-slate-300"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
 
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline cursor-pointer"
-                        >
-                          {t.projects.viewDetail} &rarr;
-                        </button>
+                        <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-[#13203D]">
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                          >
+                            <GithubIcon className="w-3.5 h-3.5" />
+                            <span>{t.projects.viewRepo}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            className="text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline cursor-pointer"
+                          >
+                            {t.projects.viewDetail} &rarr;
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </PixelCard>
+                  </PixelCard>
+                </AnimatedContent>
               ))}
             </div>
           </ScrollReveal>
         </section>
 
-        {/* ================= SKILLS SECTION + FALLING TEXT ================= */}
-        <section id="skills" className="border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-[#0A1128]/40">
+        {/* ================= SKILLS SECTION (Official FolderFloat + FallingText) ================= */}
+        <section id="skills" className="border-y border-slate-200 dark:border-[#13203D] bg-white/60 dark:bg-[#050A18]/60">
           <ScrollReveal className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="mb-10">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -877,38 +925,31 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+            {/* 4 FolderFloat Skill Folders */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-8 mb-8 place-items-center">
               {SKILL_GROUPS.map((group) => (
-                <SpotlightCard
-                  key={group.key}
-                  theme={dark ? 'dark' : 'light'}
-                  spotlightColor={dark ? '#38bdf8' : '#0284c7'}
-                  intensity={0.14}
-                  spotlightSize={260}
-                  borderGlow={0.65}
-                  className="p-6 rounded-xl"
-                >
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-2 mb-4">
-                    {getSkillIcon(group.key)}
-                    <span>{t.skills.groups[group.key]}</span>
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center gap-1.5 font-mono-code text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#060B19] text-slate-800 dark:text-slate-200"
-                      >
-                        {getSkillIcon(group.key)}
-                        <span>{item}</span>
-                      </span>
-                    ))}
-                  </div>
-                </SpotlightCard>
+                <div key={group.key} className="pt-12 pb-4 flex flex-col items-center">
+                  <FolderFloat
+                    items={group.items.map((item) => ({ label: item }))}
+                    label={t.skills.groups[group.key]}
+                    sublabel={`${group.items.length} skills`}
+                    trigger="hover"
+                    folderColor={dark ? '#080F24' : '#1e3a8a'}
+                    frontColor={dark ? '#101D3D' : '#1d4ed8'}
+                    itemColor={dark ? '#0F172A' : '#ffffff'}
+                    itemTextColor={dark ? '#e2e8f0' : '#0f172a'}
+                    labelColor="#f8fafc"
+                    width={215}
+                    height={152}
+                    spread={190}
+                    lift={30}
+                  />
+                </div>
               ))}
             </div>
 
             {/* Interactive FallingText Playground */}
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0A1128] p-4 h-[170px] relative overflow-hidden">
+            <div className="rounded-xl border border-slate-200 dark:border-[#13203D] bg-white/80 dark:bg-[#02050E] p-4 h-[170px] relative overflow-hidden">
               <FallingText
                 text="React Next.js Tailwind Laravel PHP MySQL Python Swift Git"
                 highlightWords={['React', 'Next.js', 'Laravel', 'Tailwind']}
@@ -949,7 +990,7 @@ export default function HomePage() {
 
                   <div className="flex flex-wrap gap-3 mb-8">
                     <BorderGlow
-                      backgroundColor={dark ? '#060B19' : '#f8fafc'}
+                      backgroundColor={dark ? '#02050E' : '#f8fafc'}
                       glowColor="205 90 60"
                       colors={['#38bdf8', '#2563eb', '#1e40af']}
                       borderRadius={10}
@@ -988,7 +1029,7 @@ export default function HomePage() {
                     </BorderGlow>
                   </div>
 
-                  <form onSubmit={handleFormSubmit} className="space-y-4">
+                  <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -1000,7 +1041,7 @@ export default function HomePage() {
                           required
                           value={formState.name}
                           onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060B19] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-[#13203D] bg-white dark:bg-[#02050E] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
                       <div>
@@ -1013,7 +1054,7 @@ export default function HomePage() {
                           required
                           value={formState.email}
                           onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060B19] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-[#13203D] bg-white dark:bg-[#02050E] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
                     </div>
@@ -1028,7 +1069,7 @@ export default function HomePage() {
                         required
                         value={formState.message}
                         onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060B19] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-[#13203D] bg-white dark:bg-[#02050E] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"
                       />
                     </div>
 
@@ -1073,7 +1114,7 @@ export default function HomePage() {
                     size={0.58}
                     anchor="center"
                     strapLength={0.85}
-                    strapColor="#0f172a"
+                    strapColor="#050A18"
                     strapWidth={0.65}
                     metal="silver"
                     gravity={0.9}
@@ -1094,7 +1135,7 @@ export default function HomePage() {
       </main>
 
       {/* ================= FOOTER ================= */}
-      <footer className="relative z-10 border-t border-slate-200 dark:border-slate-800 py-8">
+      <footer className="relative z-10 border-t border-slate-200 dark:border-[#13203D] py-8 pl-14 md:pl-0">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           <p>
             &copy; {new Date().getFullYear()} {PROFILE.name}. {t.footer.rights}{' '}
@@ -1114,10 +1155,11 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* ================= OFFICIAL REACTBITS DOCK ================= */}
+      {/* ================= DESKTOP BOTTOM DOCK ================= */}
       <div className="fixed inset-x-0 bottom-4 z-40 hidden md:flex justify-center pointer-events-none">
         <OfficialDock
           items={dockItems}
+          side="bottom"
           theme={dark ? 'dark' : 'light'}
           accentColor="#38bdf8"
           badgeColor="#2563eb"
@@ -1131,10 +1173,28 @@ export default function HomePage() {
         />
       </div>
 
+      {/* ================= MOBILE LEFT VERTICAL DOCK ================= */}
+      <div className="fixed inset-y-0 left-2 z-40 flex md:hidden items-center pointer-events-none">
+        <OfficialDock
+          items={dockItems}
+          side="left"
+          theme={dark ? 'dark' : 'light'}
+          accentColor="#38bdf8"
+          badgeColor="#2563eb"
+          panelHeight={46}
+          baseItemSize={34}
+          magnification={46}
+          gap={6}
+          distance={120}
+          spring={{ mass: 0.1, stiffness: 150, damping: 14 }}
+          className="pointer-events-auto"
+        />
+      </div>
+
       {/* ================= PROJECT DETAIL MODAL ================= */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedProject(null);
           }}
@@ -1143,7 +1203,7 @@ export default function HomePage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-project-title"
-            className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0A1128] p-6 sm:p-8 shadow-2xl"
+            className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-[#13203D] bg-white dark:bg-[#050A18] p-6 sm:p-8 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
@@ -1158,7 +1218,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label={t.projects.close}
-                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-lg border border-slate-200 dark:border-[#13203D] text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1187,7 +1247,7 @@ export default function HomePage() {
                 {selectedProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono-code text-xs px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#060B19] text-slate-700 dark:text-slate-200"
+                    className="font-mono-code text-xs px-2.5 py-1 rounded-md border border-slate-200 dark:border-[#13203D] bg-slate-50 dark:bg-[#02050E] text-slate-700 dark:text-slate-200"
                   >
                     {tech}
                   </span>
@@ -1195,11 +1255,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-[#13203D]">
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-[#13203D] text-xs font-semibold cursor-pointer"
               >
                 {t.projects.close}
               </button>
