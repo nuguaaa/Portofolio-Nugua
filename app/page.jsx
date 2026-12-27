@@ -25,15 +25,17 @@ import {
   X,
 } from 'lucide-react';
 
+import BlurText from '@/components/BlurText';
 import PixelCard from '@/components/PixelCard';
+import RotatingText from '@/components/RotatingText';
+import ShinyText from '@/components/ShinyText';
 import SpotlightCard from '@/components/SpotlightCard';
-import DecryptedText from '@/src/components/reactbits/DecryptedText';
 import FloatingDock from '@/src/components/reactbits/FloatingDock';
-import InteractiveText from '@/src/components/reactbits/InteractiveText';
 import LogoLoop from '@/src/components/reactbits/LogoLoop';
 import Magnet from '@/src/components/reactbits/Magnet';
 import ParticlesBackground from '@/src/components/reactbits/ParticlesBackground';
 import ReflectiveCard from '@/src/components/reactbits/ReflectiveCard';
+import ScrollReveal from '@/src/components/reactbits/ScrollReveal';
 import SquaresBackground from '@/src/components/reactbits/SquaresBackground';
 import {
   CERTIFICATIONS,
@@ -49,6 +51,13 @@ import {
 const Lanyard = dynamic(() => import('@/components/Lanyard'), { ssr: false });
 const TechText = dynamic(() => import('@/components/TechText'), { ssr: false });
 const FallingText = dynamic(() => import('@/components/FallingText'), { ssr: false });
+const TiltedCard = dynamic(() => import('@/components/TiltedCard'), { ssr: false });
+
+const ROLE_ROTATIONS = {
+  id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
+  en: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
+  de: ['Full-Stack Webentwickler', 'Laravel & React Entwickler', 'UI/UX-Gestalter'],
+};
 
 const LANG_OPTIONS = [
   { code: 'id', label: 'ID' },
@@ -262,16 +271,32 @@ export default function HomePage() {
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
             <div className="lg:col-span-7 space-y-6 pointer-events-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <DecryptedText text={t.hero.badge} />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <ShinyText text={t.hero.badge} speed={3} />
               </div>
 
-              <div className="space-y-2">
-                <p className="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
-                  {t.hero.greeting} <span className="text-slate-900 dark:text-white font-semibold">{PROFILE.name}</span> — {t.hero.role}
-                </p>
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
+                  <span>
+                    {t.hero.greeting}{' '}
+                    <span className="text-slate-900 dark:text-white font-semibold">{PROFILE.name}</span> —
+                  </span>
+                  <RotatingText
+                    texts={ROLE_ROTATIONS[lang]}
+                    mainClassName="px-2.5 py-0.5 bg-emerald-600 text-white rounded-md font-semibold text-xs sm:text-sm overflow-hidden"
+                    staggerDuration={0.02}
+                    rotationInterval={2600}
+                    splitBy="characters"
+                  />
+                </div>
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                  <InteractiveText text={t.hero.headline} />
+                  <BlurText
+                    key={`${lang}-hero-headline`}
+                    text={t.hero.headline}
+                    delay={70}
+                    animateBy="words"
+                    direction="bottom"
+                  />
                 </h1>
               </div>
 
@@ -333,34 +358,45 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Official ReactBits 3D Lanyard (Three.js) */}
+            {/* Hero TiltedCard with IMG_4555.JPG */}
             <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
-              <div className="w-full h-[460px] sm:h-[520px]">
-                <Lanyard
-                  frontImage={PROFILE.avatarUrl}
-                  backImage="/assets/profile.jpg"
-                  imageFit="cover"
-                  cardColor="#ffffff"
-                  orientation="portrait"
-                  finish="glossy"
-                  cornerRadius={0.3}
-                  size={0.62}
-                  anchor="center"
-                  strapLength={0.5}
-                  strapColor="#111111"
-                  strapWidth={0.65}
-                  metal="silver"
-                  gravity={1}
-                  damping={0.5}
-                  elasticity={0.5}
-                  breeze={0.5}
-                  interactive
-                  intro
-                />
-              </div>
-              <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 -mt-4">
-                {t.hero.lanyardHint}
-              </p>
+              <TiltedCard
+                imageSrc={PROFILE.avatarUrl}
+                altText={PROFILE.name}
+                captionText={`${PROFILE.name} — ${PROFILE.location}`}
+                containerHeight="380px"
+                containerWidth="300px"
+                imageHeight="380px"
+                imageWidth="300px"
+                rotateAmplitude={14}
+                scaleOnHover={1.04}
+                showTooltip
+                displayOverlayContent
+                floating
+                glare={0.45}
+                radius={20}
+                overlayContent={
+                  <div className="m-3 px-3 py-2 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/15 text-white">
+                    <p className="font-display font-bold text-sm leading-tight">{PROFILE.name}</p>
+                    <p className="font-mono-code text-[11px] text-emerald-400 mt-0.5">@{PROFILE.githubHandle}</p>
+                  </div>
+                }
+                backContent={
+                  <div className="w-full h-full rounded-[20px] bg-slate-900 border border-emerald-500/40 p-6 flex flex-col justify-between text-white">
+                    <div>
+                      <p className="font-mono-code text-xs text-emerald-400 uppercase tracking-wider">Developer Card</p>
+                      <h3 className="font-display font-bold text-lg mt-1">{PROFILE.name}</h3>
+                      <p className="text-xs text-slate-400 mt-1">{PROFILE.location}</p>
+                    </div>
+                    <div className="space-y-2 text-xs font-mono-code border-y border-slate-800 py-4">
+                      <p className="text-emerald-300">Telkom University • D3 RPLA</p>
+                      <p className="text-slate-300">Laravel • React • Next.js</p>
+                      <p className="text-slate-300">Tailwind CSS • MySQL</p>
+                    </div>
+                    <p className="text-[11px] font-mono-code text-slate-400">Click to flip back &rarr;</p>
+                  </div>
+                }
+              />
             </div>
           </div>
         </section>
@@ -397,6 +433,7 @@ export default function HomePage() {
 
         {/* ================= ABOUT & EDUCATION ================= */}
         <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <ScrollReveal>
           <div className="mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
               {t.about.heading}
@@ -476,11 +513,12 @@ export default function HomePage() {
               </div>
             </ReflectiveCard>
           </div>
+          </ScrollReveal>
         </section>
 
         {/* ================= EXPERIENCE SECTION ================= */}
         <section id="experience" className="border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/30">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="mb-10">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
                 <Briefcase className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
@@ -523,11 +561,12 @@ export default function HomePage() {
                 </SpotlightCard>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* ================= PROJECTS SECTION (Official ReactBits PixelCard) ================= */}
         <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <ScrollReveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -639,11 +678,12 @@ export default function HomePage() {
               </PixelCard>
             ))}
           </div>
+          </ScrollReveal>
         </section>
 
         {/* ================= SKILLS SECTION + FALLING TEXT ================= */}
         <section id="skills" className="border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/30">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <ScrollReveal className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="mb-10">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
                 <Code2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
@@ -696,21 +736,53 @@ export default function HomePage() {
                 fontSize="1rem"
               />
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
-        {/* ================= CONTACT SECTION (Squares Background + SpotlightCard) ================= */}
+        {/* ================= CONTACT SECTION (Squares Background + Lanyard + SpotlightCard Form) ================= */}
         <section id="contact" className="relative overflow-hidden">
           <SquaresBackground />
-          <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 pointer-events-none">
-            <SpotlightCard
-              theme={dark ? 'dark' : 'light'}
-              spotlightColor={dark ? '#10b981' : '#059669'}
-              intensity={0.16}
-              spotlightSize={280}
-              borderGlow={0.7}
-              className="p-6 sm:p-10 rounded-2xl pointer-events-auto"
-            >
+          <ScrollReveal className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 pointer-events-none">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Lanyard beside Contact Form */}
+              <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
+                <div className="w-full h-[460px] sm:h-[520px]">
+                  <Lanyard
+                    frontImage={PROFILE.avatarUrl}
+                    backImage="/assets/profile.jpg"
+                    imageFit="cover"
+                    cardColor="#ffffff"
+                    orientation="portrait"
+                    finish="glossy"
+                    cornerRadius={0.3}
+                    size={0.62}
+                    anchor="center"
+                    strapLength={0.5}
+                    strapColor="#111111"
+                    strapWidth={0.65}
+                    metal="silver"
+                    gravity={1}
+                    damping={0.5}
+                    elasticity={0.5}
+                    breeze={0.5}
+                    interactive
+                    intro
+                  />
+                </div>
+                <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 -mt-4">
+                  {t.hero.lanyardHint}
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 pointer-events-auto">
+                <SpotlightCard
+                  theme={dark ? 'dark' : 'light'}
+                  spotlightColor={dark ? '#10b981' : '#059669'}
+                  intensity={0.16}
+                  spotlightSize={280}
+                  borderGlow={0.7}
+                  className="p-6 sm:p-10 rounded-2xl"
+                >
               <div className="mb-6">
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {t.contact.heading}
@@ -798,7 +870,9 @@ export default function HomePage() {
                 </button>
               </form>
             </SpotlightCard>
-          </div>
+              </div>
+            </div>
+          </ScrollReveal>
         </section>
       </main>
 
