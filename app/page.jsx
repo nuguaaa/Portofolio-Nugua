@@ -97,6 +97,7 @@ export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activePhase, setActivePhase] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
 
@@ -598,9 +599,9 @@ export default function HomePage() {
           </ScrollReveal>
         </section>
 
-        {/* ================= MY APPROACH / PHASES + REACTBITS FOLDER ================= */}
+        {/* ================= MY APPROACH / SINGLE FOLDER WITH 3 PHASE PAPERS ================= */}
         <section className="border-y border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0A1128]/35">
-          <ScrollReveal className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-2.5">
                 <Sparkles className="w-6 h-6 text-sky-500 dark:text-sky-400" />
@@ -611,10 +612,49 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {APPROACH_PHASES.map((item) => (
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              {/* Single Interactive Folder with 3 Phase Papers */}
+              <div className="md:col-span-5 flex flex-col items-center justify-center min-h-[260px]">
+                <Folder
+                  items={APPROACH_PHASES.map((p) => ({
+                    title: `${p.phase}: ${p.title[lang]}`,
+                  }))}
+                  label="My Approach"
+                  color="#2563eb"
+                  size={1.45}
+                  openOn="click"
+                  defaultOpen
+                  onItemClick={(_, idx) => setActivePhase(idx)}
+                  theme={dark ? 'dark' : 'light'}
+                />
+              </div>
+
+              {/* Active Phase Detail + Phase Tabs */}
+              <div className="md:col-span-7 space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  {APPROACH_PHASES.map((item, idx) => (
+                    <BorderGlow
+                      key={item.phase}
+                      backgroundColor={activePhase === idx ? '#1d4ed8' : dark ? '#0A1128' : '#ffffff'}
+                      glowColor="205 90 60"
+                      colors={['#38bdf8', '#2563eb', '#1e40af']}
+                      borderRadius={8}
+                      glowRadius={16}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActivePhase(idx)}
+                        className={`px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
+                          activePhase === idx ? 'text-white' : 'text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {item.phase}
+                      </button>
+                    </BorderGlow>
+                  ))}
+                </div>
+
                 <PixelCard
-                  key={item.phase}
                   colors={['#38bdf8', '#2563eb', '#93c5fd']}
                   glowColor="#38bdf8"
                   shape="square"
@@ -628,35 +668,23 @@ export default function HomePage() {
                   trigger="hover"
                   clickPulse
                   theme={dark ? 'dark' : 'light'}
-                  className="w-full min-h-[340px]"
+                  className="w-full min-h-[210px]"
                 >
-                  <div className="p-6 flex flex-col items-center justify-between text-center h-full w-full">
-                    <span className="font-mono-code text-xs px-3 py-1 rounded-full border border-sky-400/40 bg-sky-500/10 text-sky-600 dark:text-sky-300 font-semibold">
-                      {item.phase}
-                    </span>
-
-                    <div className="my-4 h-[130px] flex items-center justify-center">
-                      <Folder
-                        items={item.folderItems}
-                        label={item.phase}
-                        color={item.color}
-                        size={0.85}
-                        openOn="hover"
-                        theme={dark ? 'dark' : 'light'}
-                      />
-                    </div>
-
+                  <div className="p-6 sm:p-8 flex flex-col justify-between h-full w-full">
                     <div>
-                      <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">
-                        {item.title[lang]}
+                      <span className="font-mono-code text-xs px-3 py-1 rounded-full border border-sky-400/40 bg-sky-500/10 text-sky-600 dark:text-sky-300 font-semibold">
+                        {APPROACH_PHASES[activePhase].phase}
+                      </span>
+                      <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white mt-4 mb-2">
+                        {APPROACH_PHASES[activePhase].title[lang]}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {item.desc[lang]}
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
+                        {APPROACH_PHASES[activePhase].desc[lang]}
                       </p>
                     </div>
                   </div>
                 </PixelCard>
-              ))}
+              </div>
             </div>
           </ScrollReveal>
         </section>
