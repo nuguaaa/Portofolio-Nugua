@@ -9,17 +9,21 @@ import {
   Check,
   Code2,
   Copy,
+  Database,
   Download,
   ExternalLink,
   GraduationCap,
   Home,
   Layers,
+  Layout,
   Mail,
   MapPin,
   Menu,
   MessageCircle,
   Moon,
+  Palette,
   Send,
+  Server,
   Sun,
   Users,
   X,
@@ -30,7 +34,6 @@ import PixelCard from '@/components/PixelCard';
 import RotatingText from '@/components/RotatingText';
 import ShinyText from '@/components/ShinyText';
 import SpotlightCard from '@/components/SpotlightCard';
-import FloatingDock from '@/src/components/reactbits/FloatingDock';
 import LogoLoop from '@/src/components/reactbits/LogoLoop';
 import Magnet from '@/src/components/reactbits/Magnet';
 import ParticlesBackground from '@/src/components/reactbits/ParticlesBackground';
@@ -52,6 +55,7 @@ const Lanyard = dynamic(() => import('@/components/Lanyard'), { ssr: false });
 const TechText = dynamic(() => import('@/components/TechText'), { ssr: false });
 const FallingText = dynamic(() => import('@/components/FallingText'), { ssr: false });
 const OfficialReflectiveCard = dynamic(() => import('@/components/ReflectiveCard'), { ssr: false });
+const OfficialDock = dynamic(() => import('@/components/Dock'), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -91,20 +95,45 @@ export default function HomePage() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
 
   const t = UI_TEXT[lang];
-  const allTechs = SKILL_GROUPS.flatMap((g) => g.items);
+  const getSkillIcon = (groupKey) => {
+    switch (groupKey) {
+      case 'frontend':
+        return <Layout className="w-3.5 h-3.5 text-emerald-500" />;
+      case 'backend':
+        return <Server className="w-3.5 h-3.5 text-sky-500" />;
+      case 'database':
+        return <Database className="w-3.5 h-3.5 text-amber-500" />;
+      default:
+        return <Palette className="w-3.5 h-3.5 text-rose-500" />;
+    }
+  };
+  const allTechs = SKILL_GROUPS.flatMap((g) =>
+    g.items.map((label) => ({ label, icon: getSkillIcon(g.key) }))
+  );
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
   const dockItems = [
-    { label: 'Top', href: '#top', icon: <Home className="w-4 h-4" /> },
-    { label: t.nav.about, href: '#about', icon: <GraduationCap className="w-4 h-4" /> },
-    { label: t.nav.experience, href: '#experience', icon: <Briefcase className="w-4 h-4" /> },
-    { label: t.nav.projects, href: '#projects', icon: <Layers className="w-4 h-4" /> },
-    { label: t.nav.skills, href: '#skills', icon: <Code2 className="w-4 h-4" /> },
-    { label: t.nav.contact, href: '#contact', icon: <Mail className="w-4 h-4" /> },
-    { label: 'GitHub', href: PROFILE.githubUrl, external: true, icon: <GithubIcon className="w-4 h-4" /> },
+    { label: 'Top', icon: <Home className="w-5 h-5" />, onClick: () => scrollToSection('top') },
+    { label: t.nav.about, icon: <GraduationCap className="w-5 h-5" />, onClick: () => scrollToSection('about') },
+    { label: t.nav.experience, icon: <Briefcase className="w-5 h-5" />, onClick: () => scrollToSection('experience') },
+    { label: t.nav.projects, icon: <Layers className="w-5 h-5" />, onClick: () => scrollToSection('projects') },
+    { label: t.nav.skills, icon: <Code2 className="w-5 h-5" />, onClick: () => scrollToSection('skills') },
+    { label: t.nav.contact, icon: <Mail className="w-5 h-5" />, onClick: () => scrollToSection('contact') },
+    {
+      label: 'GitHub',
+      icon: <GithubIcon className="w-5 h-5" />,
+      onClick: () => window.open(PROFILE.githubUrl, '_blank', 'noopener,noreferrer'),
+    },
     {
       label: t.nav.downloadCv,
-      href: PROFILE.cvUrl,
-      download: 'CV_Andi_Muhammad_Nugua.pdf',
-      icon: <Download className="w-4 h-4" />,
+      icon: <Download className="w-5 h-5" />,
+      onClick: () => {
+        const a = document.createElement('a');
+        a.href = PROFILE.cvUrl;
+        a.download = 'CV_Andi_Muhammad_Nugua.pdf';
+        a.click();
+      },
     },
   ];
 
@@ -717,16 +746,18 @@ export default function HomePage() {
                   borderGlow={0.65}
                   className="p-6 rounded-xl"
                 >
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4">
-                    {t.skills.groups[group.key]}
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-4">
+                    {getSkillIcon(group.key)}
+                    <span>{t.skills.groups[group.key]}</span>
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="font-mono-code text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+                        className="inline-flex items-center gap-1.5 font-mono-code text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200"
                       >
-                        {item}
+                        {getSkillIcon(group.key)}
+                        <span>{item}</span>
                       </span>
                     ))}
                   </div>
@@ -909,8 +940,19 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* ================= FLOATING DOCK ================= */}
-      <FloatingDock items={dockItems} />
+      {/* ================= OFFICIAL REACTBITS DOCK ================= */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden md:block">
+        <OfficialDock
+          items={dockItems}
+          theme={dark ? 'dark' : 'light'}
+          accentColor="#10b981"
+          panelHeight={58}
+          baseItemSize={44}
+          magnification={64}
+          distance={160}
+          spring={{ mass: 0.1, stiffness: 150, damping: 14 }}
+        />
+      </div>
 
       {/* ================= PROJECT DETAIL MODAL ================= */}
       {selectedProject && (

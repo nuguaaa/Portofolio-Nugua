@@ -3,16 +3,16 @@
 import { motion } from 'motion/react';
 
 /**
- * Smooth GPU-accelerated scroll-triggered entrance animation.
- * Uses only opacity and transform for 60fps smoothness without blurring WebGL canvases.
+ * Bi-directional scroll-triggered reveal animation.
+ * Smoothly fades in when entering the viewport and fades out when scrolled past/below.
  */
 export default function ScrollReveal({ children, delay = 0, className = '' }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: false, amount: 0.12 }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
