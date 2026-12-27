@@ -34,7 +34,7 @@ import FloatingDock from '@/src/components/reactbits/FloatingDock';
 import LogoLoop from '@/src/components/reactbits/LogoLoop';
 import Magnet from '@/src/components/reactbits/Magnet';
 import ParticlesBackground from '@/src/components/reactbits/ParticlesBackground';
-import ReflectiveCard from '@/src/components/reactbits/ReflectiveCard';
+import ReflectiveCardFallback from '@/src/components/reactbits/ReflectiveCard';
 import ScrollReveal from '@/src/components/reactbits/ScrollReveal';
 import SquaresBackground from '@/src/components/reactbits/SquaresBackground';
 import {
@@ -51,7 +51,7 @@ import {
 const Lanyard = dynamic(() => import('@/components/Lanyard'), { ssr: false });
 const TechText = dynamic(() => import('@/components/TechText'), { ssr: false });
 const FallingText = dynamic(() => import('@/components/FallingText'), { ssr: false });
-const TiltedCard = dynamic(() => import('@/components/TiltedCard'), { ssr: false });
+const OfficialReflectiveCard = dynamic(() => import('@/components/ReflectiveCard'), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -358,45 +358,57 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Hero TiltedCard with IMG_4555.JPG */}
+            {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
             <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
-              <TiltedCard
-                imageSrc={PROFILE.avatarUrl}
-                altText={PROFILE.name}
-                captionText={`${PROFILE.name} — ${PROFILE.location}`}
-                containerHeight="380px"
-                containerWidth="300px"
-                imageHeight="380px"
-                imageWidth="300px"
-                rotateAmplitude={14}
-                scaleOnHover={1.04}
-                showTooltip
-                displayOverlayContent
-                floating
-                glare={0.45}
+              <OfficialReflectiveCard
+                webcam={false}
+                theme={dark ? 'dark' : 'light'}
+                tint="#ffffff"
+                metalness={0.85}
+                roughness={0.3}
+                blurStrength={6}
+                shine={1}
+                glare={0.5}
+                bevel={3}
+                width={310}
+                height={420}
                 radius={20}
-                overlayContent={
-                  <div className="m-3 px-3 py-2 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/15 text-white">
-                    <p className="font-display font-bold text-sm leading-tight">{PROFILE.name}</p>
-                    <p className="font-mono-code text-[11px] text-emerald-400 mt-0.5">@{PROFILE.githubHandle}</p>
+              >
+                <div className="flex flex-col justify-between h-full w-full">
+                  <div className="flex items-center justify-between text-[11px] font-mono-code">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold">
+                      DEV PASS
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      ACTIVE
+                    </span>
                   </div>
-                }
-                backContent={
-                  <div className="w-full h-full rounded-[20px] bg-slate-900 border border-emerald-500/40 p-6 flex flex-col justify-between text-white">
-                    <div>
-                      <p className="font-mono-code text-xs text-emerald-400 uppercase tracking-wider">Developer Card</p>
-                      <h3 className="font-display font-bold text-lg mt-1">{PROFILE.name}</h3>
-                      <p className="text-xs text-slate-400 mt-1">{PROFILE.location}</p>
-                    </div>
-                    <div className="space-y-2 text-xs font-mono-code border-y border-slate-800 py-4">
-                      <p className="text-emerald-300">Telkom University • D3 RPLA</p>
-                      <p className="text-slate-300">Laravel • React • Next.js</p>
-                      <p className="text-slate-300">Tailwind CSS • MySQL</p>
-                    </div>
-                    <p className="text-[11px] font-mono-code text-slate-400">Click to flip back &rarr;</p>
+
+                  <div className="mx-auto w-44 h-52 rounded-xl overflow-hidden border border-white/20 shadow-lg my-2">
+                    <img
+                      src={PROFILE.avatarUrl}
+                      alt={PROFILE.name}
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
-                }
-              />
+
+                  <div className="text-center">
+                    <h3 className="font-display font-bold text-base tracking-tight">
+                      {PROFILE.name}
+                    </h3>
+                    <p className="text-xs text-emerald-400 font-medium mt-0.5">
+                      {t.hero.role}
+                    </p>
+                    <p className="text-[11px] opacity-70 mt-0.5">{PROFILE.location}</p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-white/15 text-[11px] font-mono-code opacity-80">
+                    <span>@{PROFILE.githubHandle}</span>
+                    <span>TELKOM UNIV</span>
+                  </div>
+                </div>
+              </OfficialReflectiveCard>
             </div>
           </div>
         </section>
@@ -445,7 +457,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Bio & Education */}
-            <ReflectiveCard className="lg:col-span-7 p-6 sm:p-8">
+            <ReflectiveCardFallback className="lg:col-span-7 p-6 sm:p-8">
               <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
                 <p>{t.about.bio1}</p>
                 <p>{t.about.bio2}</p>
@@ -474,10 +486,10 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
-            </ReflectiveCard>
+            </ReflectiveCardFallback>
 
             {/* Certifications & Organizations */}
-            <ReflectiveCard className="lg:col-span-5 p-6 sm:p-8">
+            <ReflectiveCardFallback className="lg:col-span-5 p-6 sm:p-8">
               <div className="space-y-6">
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-3">
@@ -511,7 +523,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </ReflectiveCard>
+            </ReflectiveCardFallback>
           </div>
           </ScrollReveal>
         </section>
@@ -739,42 +751,12 @@ export default function HomePage() {
           </ScrollReveal>
         </section>
 
-        {/* ================= CONTACT SECTION (Squares Background + Lanyard + SpotlightCard Form) ================= */}
+        {/* ================= CONTACT SECTION (Squares Background + Form Left + Lanyard Right) ================= */}
         <section id="contact" className="relative overflow-hidden">
           <SquaresBackground />
-          <ScrollReveal className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 pointer-events-none">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Lanyard beside Contact Form */}
-              <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
-                <div className="w-full h-[460px] sm:h-[520px]">
-                  <Lanyard
-                    frontImage={PROFILE.avatarUrl}
-                    backImage="/assets/profile.jpg"
-                    imageFit="cover"
-                    cardColor="#ffffff"
-                    orientation="portrait"
-                    finish="glossy"
-                    cornerRadius={0.3}
-                    size={0.62}
-                    anchor="center"
-                    strapLength={0.5}
-                    strapColor="#111111"
-                    strapWidth={0.65}
-                    metal="silver"
-                    gravity={1}
-                    damping={0.5}
-                    elasticity={0.5}
-                    breeze={0.5}
-                    interactive
-                    intro
-                  />
-                </div>
-                <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 -mt-4">
-                  {t.hero.lanyardHint}
-                </p>
-              </div>
-
-              <div className="lg:col-span-7 pointer-events-auto">
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pointer-events-none">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <ScrollReveal className="lg:col-span-7 pt-16 sm:pt-20 pointer-events-auto">
                 <SpotlightCard
                   theme={dark ? 'dark' : 'light'}
                   spotlightColor={dark ? '#10b981' : '#059669'}
@@ -870,9 +852,39 @@ export default function HomePage() {
                 </button>
               </form>
             </SpotlightCard>
+              </ScrollReveal>
+
+              {/* Lanyard on RIGHT side, strap anchored flush to top of section */}
+              <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
+                <div className="w-full h-[540px] sm:h-[600px]">
+                  <Lanyard
+                    frontImage={PROFILE.avatarUrl}
+                    backImage="/assets/profile.jpg"
+                    imageFit="cover"
+                    cardColor="#ffffff"
+                    orientation="portrait"
+                    finish="glossy"
+                    cornerRadius={0.3}
+                    size={0.58}
+                    anchor="center"
+                    strapLength={0.85}
+                    strapColor="#111111"
+                    strapWidth={0.65}
+                    metal="silver"
+                    gravity={0.9}
+                    damping={0.78}
+                    elasticity={0.35}
+                    breeze={0.22}
+                    interactive
+                    intro={false}
+                  />
+                </div>
+                <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 -mt-6">
+                  {t.hero.lanyardHint}
+                </p>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </section>
       </main>
 
