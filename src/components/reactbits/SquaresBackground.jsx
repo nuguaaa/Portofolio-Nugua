@@ -1,14 +1,16 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 
 /**
- * ReactBits-inspired Squares interactive canvas background.
- * Gently drifts a grid and highlights squares under the cursor.
+ * Interactive Squares canvas background.
+ * Listens on window pointermove so squares light up even behind cards and forms.
  */
 export default function SquaresBackground({
   squareSize = 44,
-  speed = 0.3,
-  borderColor = 'rgba(148, 163, 184, 0.14)',
-  hoverFillColor = 'rgba(16, 185, 129, 0.16)',
+  speed = 0.25,
+  borderColor = 'rgba(56, 189, 248, 0.12)',
+  hoverFillColor = 'rgba(56, 189, 248, 0.24)',
 }) {
   const canvasRef = useRef(null);
   const gridOffset = useRef({ x: 0, y: 0 });
@@ -62,8 +64,17 @@ export default function SquaresBackground({
       rafId = requestAnimationFrame(draw);
     };
 
-    const handleMouseMove = (e) => {
+    const handleWindowMove = (e) => {
       const rect = canvas.getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      ) {
+        hoveredSquare.current = null;
+        return;
+      }
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
       const startX = Math.floor(gridOffset.current.x / squareSize) * squareSize;
@@ -73,18 +84,12 @@ export default function SquaresBackground({
       hoveredSquare.current = { x: hx, y: hy };
     };
 
-    const handleMouseLeave = () => {
-      hoveredSquare.current = null;
-    };
-
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mousemove', handleWindowMove);
     rafId = requestAnimationFrame(draw);
 
     return () => {
       window.removeEventListener('resize', resize);
-      canvas.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('mousemove', handleWindowMove);
       cancelAnimationFrame(rafId);
     };
   }, [squareSize, speed, borderColor, hoverFillColor]);
@@ -93,7 +98,7 @@ export default function SquaresBackground({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-auto opacity-80"
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-90"
     />
   );
 }

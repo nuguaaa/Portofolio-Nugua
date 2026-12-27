@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#0B0F17] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+      <body className="bg-[#060B19] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
         {children}
       </body>
     </html>

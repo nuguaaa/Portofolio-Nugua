@@ -50,6 +50,10 @@ export const UI_TEXT = {
       heading: 'Pengalaman Kerja',
       sub: 'Rekam jejak pengembangan aplikasi web di industri dan institusi.',
     },
+    approach: {
+      heading: 'Cara Kerja Saya',
+      sub: 'Tiga fase terstruktur dari perencanaan hingga peluncuran aplikasi.',
+    },
     projects: {
       heading: 'Projek Pilihan',
       sub: 'Kumpulan projek nyata yang saya bangun—mulai dari sistem manajemen full-stack hingga utilitas dan computer vision.',
@@ -124,6 +128,10 @@ export const UI_TEXT = {
       heading: 'Experience',
       sub: 'Hands-on software development experience across industry and education.',
     },
+    approach: {
+      heading: 'My Approach',
+      sub: 'Three structured phases from initial planning to production launch.',
+    },
     projects: {
       heading: 'Selected Projects',
       sub: 'Real projects I have built—ranging from full-stack management systems to browser extensions and computer vision.',
@@ -197,6 +205,10 @@ export const UI_TEXT = {
     experience: {
       heading: 'Berufserfahrung',
       sub: 'Praxiserfahrung in der Webentwicklung in Industrie und Bildungseinrichtungen.',
+    },
+    approach: {
+      heading: 'Meine Arbeitsweise',
+      sub: 'Drei strukturierte Phasen von der Planung bis zum Produktivstart.',
     },
     projects: {
       heading: 'Ausgewählte Projekte',
@@ -553,5 +565,65 @@ export const SKILL_GROUPS = [
   {
     key: 'design',
     items: ['Figma', 'Canva', 'Adobe Photoshop', 'CapCut'],
+  },
+];
+
+export const APPROACH_PHASES = [
+  {
+    phase: 'Phase 1',
+    color: '#2563eb',
+    title: {
+      id: 'Perencanaan & Strategi',
+      en: 'Planning & Strategy',
+      de: 'Planung & Strategie',
+    },
+    desc: {
+      id: 'Memetakan tujuan sistem, alur pengguna, struktur database, dan arsitektur aplikasi sebelum menulis kode.',
+      en: 'Mapping system goals, user flows, database schema, and application architecture before writing code.',
+      de: 'Planung von Systemzielen, Benutzerflüssen, Datenbankschema und Architektur vor dem Programmieren.',
+    },
+    folderItems: [
+      { title: 'Requirements' },
+      { title: 'ERD & Schema' },
+      { title: 'UI Wireframe' },
+    ],
+  },
+  {
+    phase: 'Phase 2',
+    color: '#0284c7',
+    title: {
+      id: 'Pengembangan & Progres',
+      en: 'Development & Progress',
+      de: 'Entwicklung & Fortschritt',
+    },
+    desc: {
+      id: 'Membangun antarmuka responsif dan logika backend secara modular dengan pembaruan progres yang terukur.',
+      en: 'Building responsive interfaces and modular backend logic with clear, iterative progress updates.',
+      de: 'Entwicklung responsiver Oberflächen und modularer Backend-Logik mit klaren Zwischenschritten.',
+    },
+    folderItems: [
+      { title: 'Frontend UI' },
+      { title: 'Backend API' },
+      { title: 'Code Review' },
+    ],
+  },
+  {
+    phase: 'Phase 3',
+    color: '#38bdf8',
+    title: {
+      id: 'Pengujian & Peluncuran',
+      en: 'Testing & Launch',
+      de: 'Testing & Launch',
+    },
+    desc: {
+      id: 'Uji fungsionalitas, optimasi performa, dan deployment ke produksi dengan dokumentasi yang rapi.',
+      en: 'Functional testing, performance tuning, and production deployment with clean documentation.',
+      de: 'Funktionstests, Performance-Optimierung und produktives Deployment mit sauberer Dokumentation.',
+    },
+    folderItems: [
+      { title: 'QA & Bugfix' },
+      { title: 'Optimization' },
+      { title: 'Production' },
+    ],
   },
 ];

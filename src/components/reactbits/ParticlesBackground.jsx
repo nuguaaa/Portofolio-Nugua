@@ -1,13 +1,14 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 
 /**
- * Interactive Particles & Constellation Background for the Hero section.
- * Particles drift smoothly, connect when nearby, and gently react to the cursor.
+ * Interactive Particles & Constellation Background in Navy/Sky-Blue.
  */
 export default function ParticlesBackground({
   count = 55,
-  particleColor = 'rgba(16, 185, 129, 0.55)',
-  lineColor = 'rgba(16, 185, 129, 0.16)',
+  particleColor = 'rgba(56, 189, 248, 0.6)',
+  lineColor = 'rgba(56, 189, 248, 0.18)',
 }) {
   const canvasRef = useRef(null);
   const pointerRef = useRef({ x: null, y: null });
@@ -50,7 +51,6 @@ export default function ParticlesBackground({
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
 
-          // Gentle cursor repulsion
           if (pointerRef.current.x !== null) {
             const dx = p.x - pointerRef.current.x;
             const dy = p.y - pointerRef.current.y;
@@ -68,7 +68,6 @@ export default function ParticlesBackground({
         ctx.fillStyle = particleColor;
         ctx.fill();
 
-        // Connect nearby particles
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
