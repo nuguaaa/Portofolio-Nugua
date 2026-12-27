@@ -201,7 +201,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-[#060B19] dark:text-slate-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-[#060B19] dark:text-slate-100">
       {/* Global Full-Page Mouse Silhouette Glow */}
       <GlobalMouseGlow />
 
@@ -432,7 +432,8 @@ export default function HomePage() {
             </div>
 
             {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
-            <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
+            <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto max-w-full">
+              <div className="w-full max-w-[310px] flex justify-center">
               <OfficialReflectiveCard
                 webcam={false}
                 theme={dark ? 'dark' : 'light'}
@@ -443,8 +444,8 @@ export default function HomePage() {
                 shine={1}
                 glare={0.5}
                 bevel={3}
-                width={310}
-                height={420}
+                width={300}
+                height={400}
                 radius={20}
               >
                 <div className="flex flex-col justify-between h-full w-full">
@@ -482,6 +483,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </OfficialReflectiveCard>
+              </div>
             </div>
           </div>
         </section>
@@ -495,12 +497,12 @@ export default function HomePage() {
 
         {/* ================= INTERACTIVE TECH TEXT SHOWCASE ================= */}
         <section className="border-b border-slate-200 dark:border-slate-800/80">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-            <div className="w-full h-[140px] sm:h-[180px] relative">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+            <div className="w-full h-[88px] sm:h-[130px] md:h-[170px] relative">
               <TechText
                 text="NUGUA.DEV"
                 fontWeight={700}
-                fontSize={110}
+                fontSize={100}
                 reveal="letter"
                 dashLength={4}
                 dashGap={2}
@@ -601,8 +603,8 @@ export default function HomePage() {
 
         {/* ================= MY APPROACH / SINGLE FOLDER WITH 3 PHASE PAPERS ================= */}
         <section className="border-y border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0A1128]/35">
-          <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-            <div className="text-center mb-12">
+          <ScrollReveal className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+            <div className="text-center mb-12 sm:mb-14">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-2.5">
                 <Sparkles className="w-6 h-6 text-sky-500 dark:text-sky-400" />
                 <span>{t.approach.heading}</span>
@@ -612,16 +614,16 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Single Interactive Folder with 3 Phase Papers */}
-              <div className="md:col-span-5 flex flex-col items-center justify-center min-h-[260px]">
+              <div className="lg:col-span-5 flex flex-col items-center justify-center pt-12 pb-6 min-h-[260px]">
                 <Folder
                   items={APPROACH_PHASES.map((p) => ({
                     title: `${p.phase}: ${p.title[lang]}`,
                   }))}
                   label="My Approach"
                   color="#2563eb"
-                  size={1.45}
+                  size={1.08}
                   openOn="click"
                   defaultOpen
                   onItemClick={(_, idx) => setActivePhase(idx)}
@@ -630,7 +632,7 @@ export default function HomePage() {
               </div>
 
               {/* Active Phase Detail + Phase Tabs */}
-              <div className="md:col-span-7 space-y-4">
+              <div className="lg:col-span-7 w-full space-y-4">
                 <div className="flex flex-wrap gap-2">
                   {APPROACH_PHASES.map((item, idx) => (
                     <BorderGlow
@@ -668,7 +670,7 @@ export default function HomePage() {
                   trigger="hover"
                   clickPulse
                   theme={dark ? 'dark' : 'light'}
-                  className="w-full min-h-[210px]"
+                  className="w-full min-h-[200px]"
                 >
                   <div className="p-6 sm:p-8 flex flex-col justify-between h-full w-full">
                     <div>
@@ -678,7 +680,7 @@ export default function HomePage() {
                       <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white mt-4 mb-2">
                         {APPROACH_PHASES[activePhase].title[lang]}
                       </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
                         {APPROACH_PHASES[activePhase].desc[lang]}
                       </p>
                     </div>
@@ -1059,7 +1061,7 @@ export default function HomePage() {
 
               {/* Lanyard on RIGHT side, strap anchored flush to top of section */}
               <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto">
-                <div className="w-full h-[540px] sm:h-[600px]">
+                <div className="w-full h-[420px] sm:h-[500px] lg:h-[580px]">
                   <Lanyard
                     frontImage={PROFILE.avatarUrl}
                     backImage="/assets/profile.jpg"
