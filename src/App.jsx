@@ -1,0 +1,770 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  Check,
+  Code2,
+  Copy,
+  Download,
+  ExternalLink,
+  GraduationCap,
+  Layers,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Moon,
+  Send,
+  Sun,
+  Users,
+  X,
+} from 'lucide-react';
+import BlurText from './components/reactbits/BlurText';
+import DotGrid from './components/reactbits/DotGrid';
+import Magnet from './components/reactbits/Magnet';
+import SpotlightCard from './components/reactbits/SpotlightCard';
+import {
+  CERTIFICATIONS,
+  EDUCATION,
+  EXPERIENCES,
+  ORGANIZATIONS,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+  UI_TEXT,
+} from './data/portfolioData';
+
+const LANG_OPTIONS = [
+  { code: 'id', label: 'ID' },
+  { code: 'en', label: 'EN' },
+  { code: 'de', label: 'DE' },
+];
+
+function GithubIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
+
+export default function App() {
+  const [lang, setLang] = useState('id');
+  const [dark, setDark] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+
+  const t = UI_TEXT[lang];
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (dark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    root.lang = lang;
+  }, [dark, lang]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const filteredProjects =
+    projectFilter === 'all'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === projectFilter);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    const text = encodeURIComponent(
+      `Halo ${PROFILE.brand}, saya ${formState.name} (${formState.email}).\n\n${formState.message}`
+    );
+    window.open(`${PROFILE.whatsappUrl}?text=${text}`, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100">
+      {/* ================= NAVBAR ================= */}
+      <header className="fixed top-0 inset-x-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
+            <img src={PROFILE.logoUrl} alt={`${PROFILE.brand} logo`} className="w-8 h-8 rounded-md object-contain" />
+            <span>
+              {PROFILE.brand}
+              <span className="text-emerald-600 dark:text-emerald-400">.dev</span>
+            </span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="#about" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              {t.nav.about}
+            </a>
+            <a href="#experience" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              {t.nav.experience}
+            </a>
+            <a href="#projects" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              {t.nav.projects}
+            </a>
+            <a href="#skills" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              {t.nav.skills}
+            </a>
+            <a href="#contact" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              {t.nav.contact}
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            {/* Language Switcher */}
+            <div
+              className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 p-0.5"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLang(opt.code)}
+                  className={`px-2 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    lang === opt.code
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              onClick={() => setDark((prev) => !prev)}
+              aria-label="Toggle color theme"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50 transition-colors cursor-pointer"
+            >
+              {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <a
+              href={PROFILE.cvUrl}
+              download="CV_Andi_Muhammad_Nugua.pdf"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>{t.nav.downloadCv}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F17] px-4 py-4 space-y-2 text-sm font-medium">
+            {[
+              ['#about', t.nav.about],
+              ['#experience', t.nav.experience],
+              ['#projects', t.nav.projects],
+              ['#skills', t.nav.skills],
+              ['#contact', t.nav.contact],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              >
+                {label}
+              </a>
+            ))}
+            <a
+              href={PROFILE.cvUrl}
+              download="CV_Andi_Muhammad_Nugua.pdf"
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold"
+            >
+              <Download className="w-4 h-4" />
+              <span>{t.nav.downloadCv}</span>
+            </a>
+          </div>
+        )}
+      </header>
+
+      <main id="top" className="pt-16">
+        {/* ================= HERO SECTION ================= */}
+        <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
+          <DotGrid className="text-slate-400 dark:text-slate-500" />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-8 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>{t.hero.badge}</span>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
+                  {t.hero.greeting} <span className="text-slate-900 dark:text-white font-semibold">{PROFILE.name}</span> — {t.hero.role}
+                </p>
+                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                  <BlurText text={t.hero.headline} />
+                </h1>
+              </div>
+
+              <p className="max-w-prose text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                {t.hero.summary}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Magnet>
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors"
+                  >
+                    <span>{t.hero.ctaProjects}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </Magnet>
+
+                <a
+                  href={PROFILE.cvUrl}
+                  download="CV_Andi_Muhammad_Nugua.pdf"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-emerald-500/60 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-colors"
+                >
+                  <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>{t.hero.ctaCv}</span>
+                </a>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                >
+                  <span>{t.hero.ctaContact}</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  {PROFILE.location}
+                </span>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>{PROFILE.githubHandle}</span>
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                  <span>{PROFILE.linkedinHandle}</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+              <div className="relative w-56 h-56 sm:w-68 sm:h-68 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-900 shadow-lg">
+                <img
+                  src={PROFILE.avatarUrl}
+                  alt={PROFILE.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= ABOUT & EDUCATION ================= */}
+        <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <div className="mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              {t.about.heading}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
+              {t.about.sub}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Bio & Education */}
+            <SpotlightCard className="lg:col-span-7 p-6 sm:p-8">
+              <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
+                <p>{t.about.bio1}</p>
+                <p>{t.about.bio2}</p>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-4">
+                  <GraduationCap className="w-4 h-4" />
+                  <span>{t.about.eduHeading}</span>
+                </h3>
+                <div className="space-y-4">
+                  {EDUCATION.map((edu) => (
+                    <div key={edu.institution} className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+                      <div>
+                        <p className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
+                          {edu.degree[lang]}
+                        </p>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                          {edu.institution} &bull; {edu.location}
+                        </p>
+                      </div>
+                      <span className="font-mono-code text-xs text-emerald-700 dark:text-emerald-300 shrink-0">
+                        {lang === 'id' ? edu.period : lang === 'en' ? edu.periodEn : edu.periodDe}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </SpotlightCard>
+
+            {/* Certifications & Organizations */}
+            <SpotlightCard className="lg:col-span-5 p-6 sm:p-8">
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-3">
+                    <Award className="w-4 h-4" />
+                    <span>{t.about.certsLabel}</span>
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    {CERTIFICATIONS.map((cert, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{cert[lang]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-5 border-t border-slate-200 dark:border-slate-800">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-3">
+                    <Users className="w-4 h-4" />
+                    <span>{t.about.orgLabel}</span>
+                  </h3>
+                  <div className="space-y-3">
+                    {ORGANIZATIONS.map((org) => (
+                      <div key={org.name}>
+                        <p className="font-semibold text-sm text-slate-900 dark:text-white">{org.name}</p>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                          {org.desc[lang]}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </SpotlightCard>
+          </div>
+        </section>
+
+        {/* ================= EXPERIENCE SECTION ================= */}
+        <section id="experience" className="border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/30">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+            <div className="mb-10">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                <Briefcase className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                <span>{t.experience.heading}</span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
+                {t.experience.sub}
+              </p>
+            </div>
+
+            <div className="space-y-5">
+              {EXPERIENCES.map((exp, idx) => (
+                <SpotlightCard key={idx} className="p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+                    <div>
+                      <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                        {exp.role[lang]}
+                      </h3>
+                      <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                        {exp.company}
+                      </p>
+                    </div>
+                    <span className="font-mono-code text-xs px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 self-start">
+                      {exp.period[lang]}
+                    </span>
+                  </div>
+                  <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside max-w-prose">
+                    {exp.points[lang].map((point, pIdx) => (
+                      <li key={pIdx}>{point}</li>
+                    ))}
+                  </ul>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PROJECTS SECTION ================= */}
+        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                <Layers className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                <span>{t.projects.heading}</span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+                {t.projects.sub}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                ['all', t.projects.filterAll],
+                ['fullstack', t.projects.filterFullstack],
+                ['frontend', t.projects.filterFrontend],
+                ['other', t.projects.filterOther],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setProjectFilter(key)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    projectFilter === key
+                      ? 'bg-emerald-600 text-white'
+                      : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredProjects.map((project) => (
+              <SpotlightCard key={project.id} className="p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono-code text-xs text-emerald-700 dark:text-emerald-400">
+                      {project.year}
+                    </span>
+                    <span className="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase">
+                      {project.category}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                    {project.summary[lang]}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono-code text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>{t.projects.viewRepo}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                    >
+                      {t.projects.viewDetail} &rarr;
+                    </button>
+                  </div>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= SKILLS SECTION ================= */}
+        <section id="skills" className="border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/30">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+            <div className="mb-10">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+                <Code2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                <span>{t.skills.heading}</span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
+                {t.skills.sub}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {SKILL_GROUPS.map((group) => (
+                <SpotlightCard key={group.key} className="p-6">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4">
+                    {t.skills.groups[group.key]}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="font-mono-code text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= CONTACT SECTION ================= */}
+        <section id="contact" className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <SpotlightCard className="p-6 sm:p-10">
+            <div className="mb-6">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                {t.contact.heading}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5">
+                {t.contact.sub}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3 mb-8">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-semibold hover:border-emerald-500/60 transition-colors cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <Check className="w-4 h-4 text-emerald-500" />
+                ) : (
+                  <Copy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                )}
+                <span>{copiedEmail ? t.contact.copied : PROFILE.email}</span>
+              </button>
+
+              <a
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{t.contact.chatWa} ({PROFILE.whatsapp})</span>
+              </a>
+            </div>
+
+            <form onSubmit={handleFormSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    {t.contact.formName}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={formState.name}
+                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    {t.contact.formEmail}
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={formState.email}
+                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  {t.contact.formMessage}
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  required
+                  value={formState.message}
+                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+                <span>{t.contact.formSend}</span>
+              </button>
+            </form>
+          </SpotlightCard>
+        </section>
+      </main>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="border-t border-slate-200 dark:border-slate-800 py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p>
+            &copy; {new Date().getFullYear()} {PROFILE.name}. {t.footer.rights}{' '}
+            <span className="hidden sm:inline">&bull; {t.footer.builtWith}</span>
+          </p>
+          <div className="flex items-center gap-4">
+            <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-emerald-500 transition-colors">
+              <GithubIcon className="w-4 h-4" />
+            </a>
+            <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-emerald-500 transition-colors">
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+            <a href={`mailto:${PROFILE.email}`} aria-label="Email" className="hover:text-emerald-500 transition-colors">
+              <Mail className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* ================= PROJECT DETAIL MODAL ================= */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedProject(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-project-title"
+            className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6 sm:p-8 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span className="font-mono-code text-xs text-emerald-600 dark:text-emerald-400">
+                  {selectedProject.year} &bull; {selectedProject.category.toUpperCase()}
+                </span>
+                <h3 id="modal-project-title" className="text-xl font-bold text-slate-900 dark:text-white mt-1">
+                  {selectedProject.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label={t.projects.close}
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              {selectedProject.summary[lang]}
+            </p>
+
+            <div className="mb-5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                {t.projects.modalHighlights}
+              </h4>
+              <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">
+                {selectedProject.highlights[lang].map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mb-6">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                {t.projects.modalStack}
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {selectedProject.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono-code text-xs px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+              >
+                {t.projects.close}
+              </button>
+              <a
+                href={selectedProject.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>{t.projects.viewRepo}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
