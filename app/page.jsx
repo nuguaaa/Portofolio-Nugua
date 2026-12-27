@@ -941,16 +941,18 @@ export default function HomePage() {
       </footer>
 
       {/* ================= OFFICIAL REACTBITS DOCK ================= */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden md:block">
+      <div className="fixed inset-x-0 bottom-4 z-40 hidden md:flex justify-center pointer-events-none">
         <OfficialDock
           items={dockItems}
           theme={dark ? 'dark' : 'light'}
           accentColor="#10b981"
-          panelHeight={58}
-          baseItemSize={44}
-          magnification={64}
-          distance={160}
+          panelHeight={68}
+          baseItemSize={50}
+          magnification={76}
+          gap={10}
+          distance={180}
           spring={{ mass: 0.1, stiffness: 150, damping: 14 }}
+          className="pointer-events-auto"
         />
       </div>
 
