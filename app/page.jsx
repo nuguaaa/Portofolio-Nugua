@@ -1208,7 +1208,7 @@ export default function HomePage() {
                 <div className="w-full h-[420px] sm:h-[500px] lg:h-[580px]">
                   <Lanyard
                     frontImage={PROFILE.avatarUrl}
-                    backImage="/assets/profile.jpg"
+                    backImage="/assets/lanyard-back.svg"
                     imageFit="cover"
                     cardColor="#ffffff"
                     orientation="portrait"
@@ -1228,7 +1228,7 @@ export default function HomePage() {
                     intro={false}
                   />
                 </div>
-                <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 -mt-6">
+                <p className="text-[11px] font-mono-code text-slate-500 dark:text-slate-400 mt-3">
                   {t.hero.lanyardHint}
                 </p>
               </div>

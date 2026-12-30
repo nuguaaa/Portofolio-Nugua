@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02050E" />
+      <stop offset="55%" stop-color="#08122B" />
+      <stop offset="100%" stop-color="#050A18" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="900" fill="url(#bg)" />
+  <rect x="24" y="24" width="592" height="852" rx="28" fill="none" stroke="#1e3a8a" stroke-width="2" />
+
+  <!-- Top Header -->
+  <text x="56" y="135" fill="#38bdf8" font-family="monospace" font-size="20" font-weight="700" letter-spacing="3">VERIFIED PASS // 2026</text>
+  <text x="56" y="195" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="800">Nugua.dev</text>
+  <rect x="56" y="220" width="140" height="5" rx="2.5" fill="url(#accent)" />
+
+  <!-- Identity Details -->
+  <text x="56" y="295" fill="#94a3b8" font-family="monospace" font-size="18">NAME</text>
+  <text x="56" y="332" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Andi Muhammad Nugua</text>
+
+  <text x="56" y="395" fill="#94a3b8" font-family="monospace" font-size="18">ROLE</text>
+  <text x="56" y="432" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="26" font-weight="600">Full-Stack Web Developer</text>
+
+  <text x="56" y="495" fill="#94a3b8" font-family="monospace" font-size="18">EDUCATION</text>
+  <text x="56" y="532" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="600">Telkom University — D3 RPLA</text>
+
+  <text x="56" y="595" fill="#94a3b8" font-family="monospace" font-size="18">CORE STACK</text>
+  <text x="56" y="632" fill="#cbd5e1" font-family="monospace" font-size="22">Laravel • React • Next.js • Tailwind</text>
+
+  <!-- Divider -->
+  <line x1="56" y1="685" x2="584" y2="685" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Footer / Links -->
+  <text x="56" y="740" fill="#94a3b8" font-family="monospace" font-size="18">BANDUNG, JAWA BARAT, INDONESIA</text>
+  <text x="56" y="782" fill="#38bdf8" font-family="monospace" font-size="20">github.com/nuguaaa</text>
+  <text x="56" y="820" fill="#64748b" font-family="monospace" font-size="18">nuguaandi9@gmail.com</text>
+
+  <!-- Minimalist Badge Mark -->
+  <rect x="490" y="728" width="94" height="94" rx="16" fill="#0A1128" stroke="#2563eb" stroke-width="2" />
+  <text x="537" y="787" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="34" font-weight="800">&lt;/&gt;</text>
+</svg>
