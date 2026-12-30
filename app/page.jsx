@@ -259,9 +259,9 @@ export default function HomePage() {
 
       {/* ================= NAVBAR WITH GOOEY NAV (FADE DOWN) ================= */}
       <motion.header
-        initial={{ opacity: 0, y: -28 }}
-        animate={showSplash ? { opacity: 0, y: -28 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: -32 }}
+        animate={showSplash ? { opacity: 0, y: -32 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-0 inset-x-0 z-40 border-b border-slate-200 dark:border-[#13203D] bg-white/90 dark:bg-[#02050E]/90 backdrop-blur-md"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -373,7 +373,8 @@ export default function HomePage() {
           key={showSplash ? 'splash-locked' : 'splash-entered'}
           trigger="mount"
           blur
-          duration={1.1}
+          duration={0.95}
+          ease="power3.out"
           initialOpacity={0}
           className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]"
         >
@@ -1204,9 +1205,9 @@ export default function HomePage() {
 
       {/* ================= DESKTOP BOTTOM DOCK (FADE UP) ================= */}
       <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        animate={showSplash ? { opacity: 0, y: 32 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 36 }}
+        animate={showSplash ? { opacity: 0, y: 36 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         className="fixed inset-x-0 bottom-4 z-40 hidden md:flex justify-center pointer-events-none"
       >
         <OfficialDock
@@ -1227,9 +1228,9 @@ export default function HomePage() {
 
       {/* ================= MOBILE LEFT VERTICAL DOCK (FADE IN FROM LEFT) ================= */}
       <motion.div
-        initial={{ opacity: 0, x: -24 }}
-        animate={showSplash ? { opacity: 0, x: -24 } : { opacity: 1, x: 0 }}
-        transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, x: -28 }}
+        animate={showSplash ? { opacity: 0, x: -28 } : { opacity: 1, x: 0 }}
+        transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         className="fixed inset-y-0 left-2 z-40 flex md:hidden items-center pointer-events-none"
       >
         <OfficialDock
