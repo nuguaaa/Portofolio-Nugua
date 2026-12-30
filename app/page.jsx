@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -70,6 +70,7 @@ const ScrollExpand = dynamic(() => import('@/components/ScrollExpand'), { ssr: f
 const OfficialLogoLoop = dynamic(() => import('@/components/LogoLoop'), { ssr: false });
 const ContextMeter = dynamic(() => import('@/components/ContextMeter'), { ssr: false });
 const Cubes = dynamic(() => import('@/components/Cubes').then((m) => m.Cubes || m.default), { ssr: false });
+const Crosshair = dynamic(() => import('@/components/Crosshair'), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -110,6 +111,7 @@ export default function HomePage() {
   const [activePhase, setActivePhase] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const heroRef = useRef(null);
 
   const t = UI_TEXT[lang];
   const getSkillIcon = (groupKey) => {
@@ -393,7 +395,19 @@ export default function HomePage() {
             holdDistance={0.9}
             overlayScrim={0.78}
           >
-            <div className="w-full max-w-6xl mx-auto px-2 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div
+              ref={heroRef}
+              className="relative w-full max-w-6xl mx-auto px-2 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
+            >
+              <Crosshair
+                containerRef={heroRef}
+                color="#38bdf8"
+                opacity={0.7}
+                showCoordinates
+                targetEffect="lock"
+                targetSelector="a, button, h1, [data-crosshair-target]"
+                clickPulse
+              />
               <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-sky-400/35 bg-[#02050E]/70 backdrop-blur-sm text-sky-300 text-xs font-medium">
                   <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
@@ -526,7 +540,7 @@ export default function HomePage() {
 
               {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
               <div className="lg:col-span-5 hidden sm:flex flex-col items-center max-w-full">
-                <div className="w-full max-w-[270px] flex justify-center">
+                <div data-crosshair-target className="w-full max-w-[270px] flex justify-center">
                   <OfficialReflectiveCard
                     webcam={false}
                     theme="dark"
