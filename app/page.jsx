@@ -413,10 +413,11 @@ export default function HomePage() {
                     </span>
                     <RotatingText
                       texts={ROLE_ROTATIONS[lang]}
-                      mainClassName="px-2.5 py-1 bg-blue-600 text-white rounded-md font-semibold text-xs sm:text-sm leading-normal overflow-hidden"
-                      staggerDuration={0.02}
-                      rotationInterval={2600}
-                      splitBy="characters"
+                      mainClassName="px-3 py-1 bg-blue-600 text-white rounded-md font-semibold text-xs sm:text-sm leading-normal overflow-hidden"
+                      staggerDuration={0.04}
+                      rotationInterval={2800}
+                      splitBy="words"
+                      transition={{ type: 'spring', damping: 28, stiffness: 260 }}
                     />
                   </div>
                   <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
