@@ -173,6 +173,13 @@ export default function HomePage() {
   ];
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
     if (dark) {
       root.classList.add('dark');
