@@ -33,6 +33,7 @@ import AnimatedContent from '@/components/AnimatedContent';
 import { motion } from 'motion/react';
 import BlurText from '@/components/BlurText';
 import BorderGlow from '@/components/BorderGlow';
+import FadeContent from '@/components/FadeContent';
 import GradientText from '@/components/GradientText';
 import PixelCard from '@/components/PixelCard';
 import RotatingText from '@/components/RotatingText';
@@ -101,6 +102,7 @@ export default function HomePage() {
   const [lang, setLang] = useState('id');
   const [dark, setDark] = useState(true);
   const [showSplash, setShowSplash] = useState(true);
+  const [splashReady, setSplashReady] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -186,14 +188,14 @@ export default function HomePage() {
       if (done) return;
       done = true;
       window.scrollTo(0, 0);
-      setShowSplash(false);
+      setSplashReady(true);
     };
 
     const img = new Image();
     img.src = '/assets/coding-workspace.jpg';
     const minTimer = setTimeout(() => {
       if (img.complete) finish();
-    }, 850);
+    }, 900);
     img.onload = () => {
       setTimeout(finish, 350);
     };
@@ -240,7 +242,17 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#02050E] dark:text-slate-100">
-      <SplashScreen visible={showSplash} logoUrl={PROFILE.logoUrl} brand={PROFILE.brand} />
+      <SplashScreen
+        visible={showSplash}
+        ready={splashReady}
+        logoUrl={PROFILE.logoUrl}
+        brand={PROFILE.brand}
+        lang={lang}
+        onEnter={() => {
+          window.scrollTo(0, 0);
+          setShowSplash(false);
+        }}
+      />
 
       {/* Global Full-Page Mouse Silhouette Glow */}
       <GlobalMouseGlow />
@@ -352,10 +364,12 @@ export default function HomePage() {
 
       <main id="top" className="relative z-10 pb-20 pl-14 md:pl-0">
         {/* ================= SCROLL EXPAND + HERO OVERLAY ================= */}
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: showSplash ? 0 : 1 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        <FadeContent
+          key={showSplash ? 'splash-locked' : 'splash-entered'}
+          trigger="mount"
+          blur
+          duration={1.1}
+          initialOpacity={0}
           className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]"
         >
           <ScrollExpand
@@ -549,7 +563,7 @@ export default function HomePage() {
               </div>
             </div>
           </ScrollExpand>
-        </motion.section>
+        </FadeContent>
 
         {/* ================= OFFICIAL REACTBITS LOGO LOOP ================= */}
         <section className="border-b border-slate-200 dark:border-[#13203D] bg-white/50 dark:bg-[#050A18]/60">
