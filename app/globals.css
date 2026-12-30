@@ -36,6 +36,12 @@
   animation: marquee 28s linear infinite;
 }
 
+.scroll-expand__overlay {
+  padding: 4.75rem 1rem 5.5rem !important;
+  text-align: left !important;
+  overflow-y: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

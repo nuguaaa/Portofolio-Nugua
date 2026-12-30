@@ -328,12 +328,12 @@ export default function HomePage() {
             startHeight={52}
             startRadius={24}
             endRadius={0}
-            scrollDistance={1.25}
-            holdDistance={0.85}
-            overlayScrim={0.74}
+            scrollDistance={1.15}
+            holdDistance={0.9}
+            overlayScrim={0.78}
           >
-            <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
+            <div className="w-full max-w-6xl mx-auto px-2 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-sky-400/35 bg-[#02050E]/70 backdrop-blur-sm text-sky-300 text-xs font-medium">
                   <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
                   <ShinyText text={t.hero.badge} speed={3} />
@@ -455,7 +455,7 @@ export default function HomePage() {
 
               {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
               <div className="lg:col-span-5 hidden sm:flex flex-col items-center max-w-full">
-                <div className="w-full max-w-[285px] flex justify-center">
+                <div className="w-full max-w-[270px] flex justify-center">
                   <OfficialReflectiveCard
                     webcam={false}
                     theme="dark"
@@ -466,8 +466,8 @@ export default function HomePage() {
                     shine={1}
                     glare={0.5}
                     bevel={3}
-                    width={285}
-                    height={375}
+                    width={270}
+                    height={355}
                     radius={20}
                   >
                     <div className="flex flex-col justify-between h-full w-full">
