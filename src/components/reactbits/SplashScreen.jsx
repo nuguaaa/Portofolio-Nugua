@@ -28,8 +28,8 @@ export default function SplashScreen({
   useEffect(() => {
     if (!visible) return;
     setStep(0);
-    const t1 = setTimeout(() => setStep(1), 220);
-    const t2 = setTimeout(() => setStep(2), 460);
+    const t1 = setTimeout(() => setStep(1), 650);
+    const t2 = setTimeout(() => setStep(2), 1350);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -38,7 +38,7 @@ export default function SplashScreen({
 
   useEffect(() => {
     if (ready && step >= 2) {
-      const t3 = setTimeout(() => setStep(3), 500);
+      const t3 = setTimeout(() => setStep(3), 1200);
       return () => clearTimeout(t3);
     }
   }, [ready, step]);
@@ -54,16 +54,16 @@ export default function SplashScreen({
         <motion.div
           key="splash-screen"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.02, filter: 'blur(6px)' }}
-          transition={{ duration: 0.55, ease: FLUID_EASE }}
+          exit={{ opacity: 0, scale: 1.03, filter: 'blur(8px)' }}
+          transition={{ duration: 0.85, ease: FLUID_EASE }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#02050E] text-white px-6"
         >
           <div className="flex flex-col items-center gap-5">
             {/* 1. Logo Fade In */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.85, filter: 'blur(6px)' }}
+              initial={{ opacity: 0, scale: 0.82, filter: 'blur(8px)' }}
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-              transition={{ duration: 0.6, ease: FLUID_EASE }}
+              transition={{ duration: 0.9, ease: FLUID_EASE }}
               className="w-16 h-16 rounded-2xl border border-[#13203D] bg-[#050A18] p-2.5 shadow-2xl flex items-center justify-center"
             >
               <img src={logoUrl} alt={`${brand} logo`} className="w-full h-full object-contain" />
@@ -71,13 +71,13 @@ export default function SplashScreen({
 
             {/* 2. Name Nugua.dev Fade Down */}
             <motion.p
-              initial={{ opacity: 0, y: -16, filter: 'blur(4px)' }}
+              initial={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
               animate={
                 step >= 1
                   ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                  : { opacity: 0, y: -16, filter: 'blur(4px)' }
+                  : { opacity: 0, y: -18, filter: 'blur(6px)' }
               }
-              transition={{ duration: 0.55, ease: FLUID_EASE }}
+              transition={{ duration: 0.85, ease: FLUID_EASE }}
               className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-center"
             >
               {brand}
@@ -90,10 +90,10 @@ export default function SplashScreen({
                 {step === 2 && (
                   <motion.div
                     key="splash-loader"
-                    initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
+                    initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, scale: 0.94, filter: 'blur(4px)' }}
-                    transition={{ duration: 0.38, ease: FLUID_EASE }}
+                    exit={{ opacity: 0, scale: 0.92, filter: 'blur(6px)' }}
+                    transition={{ duration: 0.6, ease: FLUID_EASE }}
                     className="flex justify-center"
                   >
                     <LatticeLoader
@@ -117,9 +117,9 @@ export default function SplashScreen({
                 {step >= 3 && (
                   <motion.div
                     key="splash-swipe"
-                    initial={{ opacity: 0, y: 12, scale: 0.94, filter: 'blur(4px)' }}
+                    initial={{ opacity: 0, y: 14, scale: 0.92, filter: 'blur(6px)' }}
                     animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.5, ease: FLUID_EASE }}
+                    transition={{ duration: 0.7, ease: FLUID_EASE }}
                   >
                     <SlideCommit
                       label={slideLabel}
