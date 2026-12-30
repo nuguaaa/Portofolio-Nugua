@@ -317,6 +317,31 @@ export default function HomePage() {
       </header>
 
       <main id="top" className="relative z-10 pt-16 pb-20 pl-14 md:pl-0">
+        {/* ================= SCROLL EXPAND OPENING SHOWCASE ================= */}
+        <section className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]">
+          <ScrollExpand
+            src="/assets/coding-workspace.jpg"
+            alt="Developer Coding Workspace"
+            title="Built to Scale"
+            scrollHint={lang === 'id' ? 'Scroll untuk menjelajah' : lang === 'de' ? 'Scrollen zum Entdecken' : 'Scroll to explore'}
+            useWindowScroll
+            startWidth={56}
+            startHeight={52}
+            startRadius={24}
+            endRadius={0}
+            overlayScrim={0.5}
+          >
+            <div className="max-w-2xl mx-auto px-4 text-center text-white space-y-2">
+              <p className="font-mono-code text-xs uppercase tracking-widest text-sky-400">
+                {PROFILE.name} &bull; {PROFILE.location}
+              </p>
+              <p className="text-sm sm:text-base text-slate-200">
+                {t.hero.headline}
+              </p>
+            </div>
+          </ScrollExpand>
+        </section>
+
         {/* ================= HERO SECTION ================= */}
         <section className="relative overflow-hidden border-b border-slate-200 dark:border-[#13203D]">
           <ParticlesBackground />
@@ -622,31 +647,6 @@ export default function HomePage() {
               </ReflectiveCardFallback>
             </div>
           </ScrollReveal>
-        </section>
-
-        {/* ================= SCROLL EXPAND SHOWCASE (REQUIRED) ================= */}
-        <section className="border-y border-slate-200 dark:border-[#13203D] bg-[#02050E]">
-          <ScrollExpand
-            src="/assets/profile.jpg"
-            alt={PROFILE.name}
-            title="Full-Stack Engineering"
-            scrollHint="Scroll to expand"
-            useWindowScroll
-            startWidth={52}
-            startHeight={48}
-            startRadius={22}
-            endRadius={0}
-            overlayScrim={0.55}
-          >
-            <div className="max-w-2xl mx-auto px-4 text-center text-white space-y-2">
-              <p className="font-mono-code text-xs uppercase tracking-widest text-sky-400">
-                {PROFILE.location}
-              </p>
-              <p className="text-sm sm:text-base text-slate-200">
-                {t.hero.headline}
-              </p>
-            </div>
-          </ScrollExpand>
         </section>
 
         {/* ================= MY APPROACH / SINGLE FOLDER WITH 3 PHASE PAPERS ================= */}
