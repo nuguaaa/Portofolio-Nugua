@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 
 import AnimatedContent from '@/components/AnimatedContent';
+import { motion } from 'motion/react';
 import BlurText from '@/components/BlurText';
 import BorderGlow from '@/components/BorderGlow';
 import GradientText from '@/components/GradientText';
@@ -42,6 +43,7 @@ import GlobalMouseGlow from '@/src/components/reactbits/GlobalMouseGlow';
 import Magnet from '@/src/components/reactbits/Magnet';
 import ReflectiveCardFallback from '@/src/components/reactbits/ReflectiveCard';
 import ScrollReveal from '@/src/components/reactbits/ScrollReveal';
+import SplashScreen from '@/src/components/reactbits/SplashScreen';
 import SquaresBackground from '@/src/components/reactbits/SquaresBackground';
 import {
   APPROACH_PHASES,
@@ -98,6 +100,7 @@ function LinkedinIcon({ className = 'w-4 h-4' }) {
 export default function HomePage() {
   const [lang, setLang] = useState('id');
   const [dark, setDark] = useState(true);
+  const [showSplash, setShowSplash] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -177,6 +180,29 @@ export default function HomePage() {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.scrollTo(0, 0);
+      setShowSplash(false);
+    };
+
+    const img = new Image();
+    img.src = '/assets/coding-workspace.jpg';
+    const minTimer = setTimeout(() => {
+      if (img.complete) finish();
+    }, 850);
+    img.onload = () => {
+      setTimeout(finish, 350);
+    };
+    const maxTimer = setTimeout(finish, 1800);
+
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -214,6 +240,8 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#02050E] dark:text-slate-100">
+      <SplashScreen visible={showSplash} logoUrl={PROFILE.logoUrl} brand={PROFILE.brand} />
+
       {/* Global Full-Page Mouse Silhouette Glow */}
       <GlobalMouseGlow />
 
@@ -324,7 +352,12 @@ export default function HomePage() {
 
       <main id="top" className="relative z-10 pb-20 pl-14 md:pl-0">
         {/* ================= SCROLL EXPAND + HERO OVERLAY ================= */}
-        <section className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]">
+        <motion.section
+          initial={{ opacity: 0 }}
+          animate={{ opacity: showSplash ? 0 : 1 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]"
+        >
           <ScrollExpand
             src="/assets/coding-workspace.jpg"
             alt="Developer Coding Workspace"
@@ -516,7 +549,7 @@ export default function HomePage() {
               </div>
             </div>
           </ScrollExpand>
-        </section>
+        </motion.section>
 
         {/* ================= OFFICIAL REACTBITS LOGO LOOP ================= */}
         <section className="border-b border-slate-200 dark:border-[#13203D] bg-white/50 dark:bg-[#050A18]/60">

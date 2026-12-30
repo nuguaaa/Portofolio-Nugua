@@ -42,6 +42,10 @@
   overflow-y: auto !important;
 }
 
+.scroll-expand__hint {
+  bottom: 6.25rem !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
