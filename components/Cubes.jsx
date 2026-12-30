@@ -328,7 +328,7 @@ export const Cubes = ({
     const view = { width: 1, height: 1, ratio: 1, scale: 1 };
     const pointer = { x: 0, y: 0, inside: false, moved: 0 };
     const cursor = { x: 0, y: 0, vx: 0, vy: 0, weight: 0, primed: false };
-    const grid = { size: 0, count: 0 };
+    const grid = { size: 0, cols: 0, rows: 0, count: 0 };
     let rx = new Float32Array(0);
     let ry = new Float32Array(0);
     let wx = new Float32Array(0);
@@ -344,9 +344,13 @@ export const Cubes = ({
     let visible = true;
 
     const allocate = size => {
-      if (grid.size === size) return;
+      const cols = Math.max(size, Math.ceil(view.width / Math.max(1, view.scale)) + 1);
+      const rows = Math.max(size, Math.ceil(view.height / Math.max(1, view.scale)) + 1);
+      if (grid.size === size && grid.cols === cols && grid.rows === rows) return;
       grid.size = size;
-      grid.count = size * size;
+      grid.cols = cols;
+      grid.rows = rows;
+      grid.count = cols * rows;
       rx = new Float32Array(grid.count);
       ry = new Float32Array(grid.count);
       wx = new Float32Array(grid.count);
@@ -354,18 +358,19 @@ export const Cubes = ({
       glow = new Float32Array(grid.count);
       delays = new Float32Array(grid.count);
       instances = new Float32Array(grid.count * 8);
-      const center = (size - 1) / 2;
+      const cx = (cols - 1) / 2;
+      const cy = (rows - 1) / 2;
       for (let i = 0; i < grid.count; i++) {
-        const col = i % size;
-        const row = Math.floor(i / size);
-        delays[i] = Math.hypot(col - center, row - center) / Math.max(1, size / 2);
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        delays[i] = Math.hypot(col - cx, row - cy) / Math.max(1, Math.max(cols, rows) / 2);
       }
     };
 
     const cellOf = i => {
-      const size = grid.size;
-      const center = (size - 1) / 2;
-      return [(i % size) - center, center - Math.floor(i / size)];
+      const cols = grid.cols || 1;
+      const rows = grid.rows || 1;
+      return [(i % cols) - (cols - 1) / 2, (rows - 1) / 2 - Math.floor(i / cols)];
     };
 
     const toWorld = (x, y) => [(x - view.width / 2) / view.scale, (view.height / 2 - y) / view.scale];
