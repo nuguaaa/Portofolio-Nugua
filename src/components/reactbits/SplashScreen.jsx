@@ -24,10 +24,12 @@ export default function SplashScreen({
   lang = 'id',
 }) {
   const [step, setStep] = useState(0);
+  const [loaderDone, setLoaderDone] = useState(false);
 
   useEffect(() => {
     if (!visible) return;
     setStep(0);
+    setLoaderDone(false);
     const t1 = setTimeout(() => setStep(1), 650);
     const t2 = setTimeout(() => setStep(2), 1350);
     return () => {
@@ -37,9 +39,14 @@ export default function SplashScreen({
   }, [visible]);
 
   useEffect(() => {
-    if (ready && step >= 2) {
-      const t3 = setTimeout(() => setStep(3), 1200);
-      return () => clearTimeout(t3);
+    if (ready && step === 2) {
+      // Let LatticeLoader visibly spin before marking done and swapping to SlideCommit
+      const tDone = setTimeout(() => setLoaderDone(true), 1400);
+      const tNext = setTimeout(() => setStep(3), 2000);
+      return () => {
+        clearTimeout(tDone);
+        clearTimeout(tNext);
+      };
     }
   }, [ready, step]);
 
@@ -99,7 +106,7 @@ export default function SplashScreen({
                     <LatticeLoader
                       label={lang === 'id' ? 'Menyiapkan workspace' : lang === 'de' ? 'Workspace wird geladen' : 'Loading workspace'}
                       doneLabel={lang === 'id' ? 'Siap dalam' : lang === 'de' ? 'Bereit in' : 'Ready in'}
-                      status={ready ? 'done' : 'working'}
+                      status={loaderDone ? 'done' : 'working'}
                       pattern="orbit"
                       grid={3}
                       shape="round"
