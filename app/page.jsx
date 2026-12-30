@@ -463,14 +463,23 @@ export default function HomePage() {
                     borderRadius={10}
                     glowRadius={20}
                   >
-                    <a
-                      href={PROFILE.cvUrl}
-                      download="CV_Andi_Muhammad_Nugua.pdf"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-slate-100 text-sm font-semibold"
-                    >
-                      <Download className="w-4 h-4 text-sky-400" />
-                      <span>{t.hero.ctaCv}</span>
-                    </a>
+                    <FoldSend
+                      label={t.hero.ctaCv}
+                      pendingLabel={lang === 'id' ? 'Menyiapkan...' : lang === 'de' ? 'Wird geladen...' : 'Preparing...'}
+                      successLabel={lang === 'id' ? 'Terunduh!' : lang === 'de' ? 'Geladen!' : 'Downloaded!'}
+                      background="#050A18"
+                      color="#f8fafc"
+                      successColor="#38bdf8"
+                      width={184}
+                      height={42}
+                      radius={10}
+                      onSend={async () => {
+                        const a = document.createElement('a');
+                        a.href = PROFILE.cvUrl;
+                        a.download = 'CV_Andi_Muhammad_Nugua.pdf';
+                        a.click();
+                      }}
+                    />
                   </BorderGlow>
 
                   <BorderGlow
