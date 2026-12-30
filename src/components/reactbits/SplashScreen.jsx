@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 
 const LatticeLoader = dynamic(() => import('@/components/LatticeLoader'), { ssr: false });
 const SlideCommit = dynamic(() => import('@/components/SlideCommit'), { ssr: false });
+const StickerPeel = dynamic(() => import('@/components/StickerPeel'), { ssr: false });
 
 const FLUID_EASE = [0.16, 1, 0.3, 1];
 
@@ -62,14 +63,23 @@ export default function SplashScreen({
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#02050E] text-white px-6"
         >
           <div className="flex flex-col items-center gap-5">
-            {/* 1. Logo Fade In */}
+            {/* 1. Logo as Interactive StickerPeel */}
             <motion.div
               initial={{ opacity: 0, scale: 0.82, filter: 'blur(8px)' }}
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               transition={{ duration: 0.9, ease: FLUID_EASE }}
-              className="w-16 h-16 rounded-2xl border border-[#13203D] bg-[#050A18] p-2.5 shadow-2xl flex items-center justify-center"
+              className="relative w-[150px] h-[135px] flex items-center justify-center"
             >
-              <img src={logoUrl} alt={`${brand} logo`} className="w-full h-full object-contain" />
+              <StickerPeel
+                imageSrc={logoUrl}
+                width={105}
+                finish="holo"
+                peelBackHoverPct={30}
+                peelBackActivePct={45}
+                followPointer
+                draggable
+                intro
+              />
             </motion.div>
 
             {/* 2. Name Nugua.dev Fade Down */}
