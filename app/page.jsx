@@ -414,7 +414,7 @@ export default function HomePage() {
                     </span>
                     <RotatingText
                       texts={ROLE_ROTATIONS[lang]}
-                      mainClassName="px-3 py-1 bg-blue-600 text-white rounded-md font-semibold text-xs sm:text-sm leading-normal overflow-hidden"
+                      mainClassName="w-[220px] sm:w-[248px] justify-center text-center shrink-0 px-3 py-1 bg-blue-600 text-white rounded-md font-semibold text-xs sm:text-sm leading-normal overflow-hidden"
                       staggerDuration={0.04}
                       rotationInterval={2800}
                       splitBy="words"
