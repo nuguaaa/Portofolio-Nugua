@@ -206,7 +206,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-[#02050E] dark:text-slate-100">
+    <div className="relative min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#02050E] dark:text-slate-100">
       {/* Global Full-Page Mouse Silhouette Glow */}
       <GlobalMouseGlow />
 
@@ -315,7 +315,7 @@ export default function HomePage() {
         )}
       </header>
 
-      <main id="top" className="relative z-10 pt-16 pb-20 pl-14 md:pl-0">
+      <main id="top" className="relative z-10 pb-20 pl-14 md:pl-0">
         {/* ================= SCROLL EXPAND + HERO OVERLAY ================= */}
         <section className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]">
           <ScrollExpand
@@ -328,8 +328,8 @@ export default function HomePage() {
             startHeight={52}
             startRadius={24}
             endRadius={0}
-            scrollDistance={1.1}
-            holdDistance={0.75}
+            scrollDistance={1.25}
+            holdDistance={0.85}
             overlayScrim={0.74}
           >
             <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
