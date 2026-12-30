@@ -69,6 +69,7 @@ const FoldSend = dynamic(() => import('@/components/FoldSend'), { ssr: false });
 const FolderFloat = dynamic(() => import('@/components/FolderFloat'), { ssr: false });
 const ScrollExpand = dynamic(() => import('@/components/ScrollExpand'), { ssr: false });
 const OfficialLogoLoop = dynamic(() => import('@/components/LogoLoop'), { ssr: false });
+const ContextMeter = dynamic(() => import('@/components/ContextMeter'), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -921,6 +922,19 @@ export default function HomePage() {
                       </div>
 
                       <div>
+                        <div className="mb-4">
+                          <ContextMeter
+                            items={project.breakdown}
+                            limit={100}
+                            title={lang === 'id' ? 'Komposisi Bahasa' : lang === 'de' ? 'Sprachverteilung' : 'Language Stack'}
+                            showRemaining={false}
+                            width="100%"
+                            radius={14}
+                            surfaceColor={dark ? '#050A18' : '#f1f5f9'}
+                            color={dark ? '#f8fafc' : '#0f172a'}
+                          />
+                        </div>
+
                         <div className="flex flex-wrap gap-1.5 mb-5">
                           {project.stack.map((tech) => (
                             <span
@@ -1302,6 +1316,19 @@ export default function HomePage() {
               <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                 {t.projects.modalStack}
               </h4>
+              <div className="mb-4">
+                <ContextMeter
+                  items={selectedProject.breakdown}
+                  limit={100}
+                  title={lang === 'id' ? 'Komposisi Bahasa & Tech' : lang === 'de' ? 'Sprachen & Tech' : 'Languages & Tech'}
+                  defaultOpen
+                  showRemaining={false}
+                  width="100%"
+                  radius={16}
+                  surfaceColor={dark ? '#02050E' : '#f1f5f9'}
+                  color={dark ? '#f8fafc' : '#0f172a'}
+                />
+              </div>
               <div className="flex flex-wrap gap-1.5">
                 {selectedProject.stack.map((tech) => (
                   <span

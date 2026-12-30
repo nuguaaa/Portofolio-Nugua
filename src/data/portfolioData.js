@@ -383,6 +383,12 @@ export const PROJECTS = [
     title: 'LaundryKita — Sistem Manajemen Laundry',
     repoUrl: 'https://github.com/nuguaaa/LaundryGue',
     stack: ['Laravel 11', 'PHP', 'MySQL', 'Tailwind CSS', 'Alpine.js', 'Vite'],
+    breakdown: [
+      { label: 'PHP / Laravel', tokens: 46, color: '#38bdf8' },
+      { label: 'Blade / Tailwind', tokens: 28, color: '#2563eb' },
+      { label: 'JavaScript / Alpine', tokens: 16, color: '#60a5fa' },
+      { label: 'MySQL', tokens: 10, color: '#818cf8' },
+    ],
     summary: {
       id: 'Aplikasi manajemen operasional laundry berbasis web dengan pencatatan transaksi, pelacakan status cucian, dan manajemen pesanan.',
       en: 'Web-based laundry operations management system featuring structured order flow, transaction records, and real-time status tracking.',
@@ -413,6 +419,12 @@ export const PROJECTS = [
     title: 'ShoesClean (WebSepatu) — Katalog & E-Commerce',
     repoUrl: 'https://github.com/nuguaaa',
     stack: ['Laravel', 'PHP', 'JavaScript', 'Bootstrap', 'HTML5', 'CSS3'],
+    breakdown: [
+      { label: 'PHP / Laravel', tokens: 38, color: '#38bdf8' },
+      { label: 'HTML / Bootstrap', tokens: 34, color: '#2563eb' },
+      { label: 'JavaScript', tokens: 18, color: '#60a5fa' },
+      { label: 'CSS3', tokens: 10, color: '#818cf8' },
+    ],
     summary: {
       id: 'Platform katalog dan e-commerce sepatu dengan tampilan produk interaktif, halaman detail item, dan tata letak responsif.',
       en: 'Footwear catalog and e-commerce platform featuring interactive product views, item detail pages, and responsive layouts.',
@@ -443,6 +455,11 @@ export const PROJECTS = [
     title: 'Barricade (Quoridor) Move Calculator',
     repoUrl: 'https://github.com/nuguaaa',
     stack: ['JavaScript', 'HTML5', 'CSS3', 'BFS Algorithm', 'Manifest V3'],
+    breakdown: [
+      { label: 'JavaScript (BFS)', tokens: 58, color: '#38bdf8' },
+      { label: 'CSS3', tokens: 24, color: '#2563eb' },
+      { label: 'HTML5 / Manifest', tokens: 18, color: '#60a5fa' },
+    ],
     summary: {
       id: 'Ekstensi peramban (Chrome/Edge) untuk menganalisis papan 9×9 game Barricade dan menghitung langkah terpendek menggunakan algoritma BFS.',
       en: 'Browser extension (Chrome/Edge) analyzing 9×9 Barricade boards and calculating optimal moves using Breadth-First Search (BFS).',
@@ -473,6 +490,11 @@ export const PROJECTS = [
     title: 'HoloGesture-3D — Hand Tracking',
     repoUrl: 'https://github.com/nuguaaa/HoloGesture-3D',
     stack: ['Python', 'OpenCV', 'MediaPipe', 'Computer Vision'],
+    breakdown: [
+      { label: 'Python', tokens: 62, color: '#38bdf8' },
+      { label: 'MediaPipe', tokens: 22, color: '#2563eb' },
+      { label: 'OpenCV', tokens: 16, color: '#60a5fa' },
+    ],
     summary: {
       id: 'Sistem deteksi dan pelacakan 21 titik sendi tangan secara real-time menggunakan OpenCV dan MediaPipe untuk interaksi tanpa sentuh.',
       en: 'Real-time 21-point hand landmark detection and tracking system built with OpenCV and MediaPipe for touchless interaction.',
@@ -500,6 +522,10 @@ export const PROJECTS = [
     title: 'MacCooler — macOS Thermal Utility',
     repoUrl: 'https://github.com/nuguaaa',
     stack: ['Swift', 'macOS App', 'Thermal Management'],
+    breakdown: [
+      { label: 'Swift / SwiftUI', tokens: 78, color: '#38bdf8' },
+      { label: 'IOKit / System', tokens: 22, color: '#2563eb' },
+    ],
     summary: {
       id: 'Aplikasi desktop native macOS untuk memantau kondisi termal dan mengatur mode pendinginan perangkat Mac.',
       en: 'Native macOS desktop utility for monitoring thermal telemetry and managing cooling modes.',
@@ -527,6 +553,10 @@ export const PROJECTS = [
     title: 'AI XAUUSD Scanner',
     repoUrl: 'https://github.com/nuguaaa',
     stack: ['Python', 'Pine Script', 'Data Analysis'],
+    breakdown: [
+      { label: 'Pine Script', tokens: 55, color: '#38bdf8' },
+      { label: 'Python', tokens: 45, color: '#2563eb' },
+    ],
     summary: {
       id: 'Skrip pemindai pasar dan indikator teknikal XAUUSD yang menggabungkan Pine Script TradingView dan otomasi Python.',
       en: 'XAUUSD market scanner and technical indicator combining TradingView Pine Script with Python automation.',
