@@ -195,11 +195,11 @@ export default function HomePage() {
     img.src = '/assets/coding-workspace.jpg';
     const minTimer = setTimeout(() => {
       if (img.complete) finish();
-    }, 900);
+    }, 1500);
     img.onload = () => {
-      setTimeout(finish, 350);
+      setTimeout(finish, 900);
     };
-    const maxTimer = setTimeout(finish, 1800);
+    const maxTimer = setTimeout(finish, 2400);
 
     return () => {
       clearTimeout(minTimer);
@@ -257,8 +257,13 @@ export default function HomePage() {
       {/* Global Full-Page Mouse Silhouette Glow */}
       <GlobalMouseGlow />
 
-      {/* ================= NAVBAR WITH GOOEY NAV ================= */}
-      <header className="fixed top-0 inset-x-0 z-40 border-b border-slate-200 dark:border-[#13203D] bg-white/90 dark:bg-[#02050E]/90 backdrop-blur-md">
+      {/* ================= NAVBAR WITH GOOEY NAV (FADE DOWN) ================= */}
+      <motion.header
+        initial={{ opacity: 0, y: -28 }}
+        animate={showSplash ? { opacity: 0, y: -28 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-0 inset-x-0 z-40 border-b border-slate-200 dark:border-[#13203D] bg-white/90 dark:bg-[#02050E]/90 backdrop-blur-md"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight shrink-0">
             <img src={PROFILE.logoUrl} alt={`${PROFILE.brand} logo`} className="w-8 h-8 rounded-md object-contain" />
@@ -360,7 +365,7 @@ export default function HomePage() {
             </a>
           </div>
         )}
-      </header>
+      </motion.header>
 
       <main id="top" className="relative z-10 pb-20 pl-14 md:pl-0">
         {/* ================= SCROLL EXPAND + HERO OVERLAY ================= */}
@@ -1197,8 +1202,13 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* ================= DESKTOP BOTTOM DOCK ================= */}
-      <div className="fixed inset-x-0 bottom-4 z-40 hidden md:flex justify-center pointer-events-none">
+      {/* ================= DESKTOP BOTTOM DOCK (FADE UP) ================= */}
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        animate={showSplash ? { opacity: 0, y: 32 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 bottom-4 z-40 hidden md:flex justify-center pointer-events-none"
+      >
         <OfficialDock
           items={dockItems}
           side="bottom"
@@ -1213,10 +1223,15 @@ export default function HomePage() {
           spring={{ mass: 0.1, stiffness: 150, damping: 14 }}
           className="pointer-events-auto"
         />
-      </div>
+      </motion.div>
 
-      {/* ================= MOBILE LEFT VERTICAL DOCK ================= */}
-      <div className="fixed inset-y-0 left-2 z-40 flex md:hidden items-center pointer-events-none">
+      {/* ================= MOBILE LEFT VERTICAL DOCK (FADE IN FROM LEFT) ================= */}
+      <motion.div
+        initial={{ opacity: 0, x: -24 }}
+        animate={showSplash ? { opacity: 0, x: -24 } : { opacity: 1, x: 0 }}
+        transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-y-0 left-2 z-40 flex md:hidden items-center pointer-events-none"
+      >
         <OfficialDock
           items={dockItems}
           side="left"
@@ -1231,7 +1246,7 @@ export default function HomePage() {
           spring={{ mass: 0.1, stiffness: 150, damping: 14 }}
           className="pointer-events-auto"
         />
-      </div>
+      </motion.div>
 
       {/* ================= PROJECT DETAIL MODAL ================= */}
       {selectedProject && (
