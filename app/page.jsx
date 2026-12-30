@@ -45,7 +45,6 @@ import Magnet from '@/src/components/reactbits/Magnet';
 import ReflectiveCardFallback from '@/src/components/reactbits/ReflectiveCard';
 import ScrollReveal from '@/src/components/reactbits/ScrollReveal';
 import SplashScreen from '@/src/components/reactbits/SplashScreen';
-import SquaresBackground from '@/src/components/reactbits/SquaresBackground';
 import {
   APPROACH_PHASES,
   CERTIFICATIONS,
@@ -70,6 +69,7 @@ const FolderFloat = dynamic(() => import('@/components/FolderFloat'), { ssr: fal
 const ScrollExpand = dynamic(() => import('@/components/ScrollExpand'), { ssr: false });
 const OfficialLogoLoop = dynamic(() => import('@/components/LogoLoop'), { ssr: false });
 const ContextMeter = dynamic(() => import('@/components/ContextMeter'), { ssr: false });
+const Cubes = dynamic(() => import('@/components/Cubes').then((m) => m.Cubes || m.default), { ssr: false });
 
 const ROLE_ROTATIONS = {
   id: ['Full-Stack Web Developer', 'Laravel & React Engineer', 'UI/UX Craftsman'],
@@ -638,7 +638,8 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <ReflectiveCardFallback className="lg:col-span-7 p-6 sm:p-8 !bg-[#050A18] !border-[#13203D]">
+              <AnimatedContent distance={32} duration={0.65} once={false} className="lg:col-span-7">
+              <ReflectiveCardFallback className="h-full p-6 sm:p-8 !bg-[#050A18] !border-[#13203D]">
                 <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose">
                   <p>{t.about.bio1}</p>
                   <p>{t.about.bio2}</p>
@@ -668,8 +669,10 @@ export default function HomePage() {
                   </div>
                 </div>
               </ReflectiveCardFallback>
+              </AnimatedContent>
 
-              <ReflectiveCardFallback className="lg:col-span-5 p-6 sm:p-8 !bg-[#050A18] !border-[#13203D]">
+              <AnimatedContent distance={32} duration={0.65} delay={0.1} once={false} className="lg:col-span-5">
+              <ReflectiveCardFallback className="h-full p-6 sm:p-8 !bg-[#050A18] !border-[#13203D]">
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-2 mb-3">
@@ -704,6 +707,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </ReflectiveCardFallback>
+              </AnimatedContent>
             </div>
           </ScrollReveal>
         </section>
@@ -1037,12 +1041,24 @@ export default function HomePage() {
           </ScrollReveal>
         </section>
 
-        {/* ================= CONTACT SECTION (Squares Background + Form Left + Lanyard Right) ================= */}
+        {/* ================= CONTACT SECTION (Cubes Background + Form Left + Lanyard Right) ================= */}
         <section id="contact" className="relative overflow-hidden">
-          <SquaresBackground />
+          <div aria-hidden="true" className="absolute inset-0 z-0 opacity-75">
+            <Cubes
+              gridSize={10}
+              maxAngle={45}
+              radius={3}
+              faceColor={dark ? '#050A18' : '#e2e8f0'}
+              edgeColor={dark ? '#1d4ed8' : '#64748b'}
+              rippleColor="#38bdf8"
+              autoAnimate
+              rippleOnClick
+            />
+          </div>
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pointer-events-none">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <ScrollReveal className="lg:col-span-7 pt-16 sm:pt-20 pointer-events-auto">
+                <AnimatedContent distance={36} duration={0.65} once={false}>
                 <SpotlightCard
                   theme={dark ? 'dark' : 'light'}
                   spotlightColor={dark ? '#38bdf8' : '#0284c7'}
@@ -1170,6 +1186,7 @@ export default function HomePage() {
                     </div>
                   </form>
                 </SpotlightCard>
+                </AnimatedContent>
               </ScrollReveal>
 
               {/* Lanyard on RIGHT side, strap anchored flush to top of section */}
