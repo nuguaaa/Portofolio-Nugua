@@ -40,7 +40,6 @@ import SpotlightCard from '@/components/SpotlightCard';
 import TrueFocus from '@/components/TrueFocus';
 import GlobalMouseGlow from '@/src/components/reactbits/GlobalMouseGlow';
 import Magnet from '@/src/components/reactbits/Magnet';
-import ParticlesBackground from '@/src/components/reactbits/ParticlesBackground';
 import ReflectiveCardFallback from '@/src/components/reactbits/ReflectiveCard';
 import ScrollReveal from '@/src/components/reactbits/ScrollReveal';
 import SquaresBackground from '@/src/components/reactbits/SquaresBackground';
@@ -317,7 +316,7 @@ export default function HomePage() {
       </header>
 
       <main id="top" className="relative z-10 pt-16 pb-20 pl-14 md:pl-0">
-        {/* ================= SCROLL EXPAND OPENING SHOWCASE ================= */}
+        {/* ================= SCROLL EXPAND + HERO OVERLAY ================= */}
         <section className="border-b border-slate-200 dark:border-[#13203D] bg-[#02050E]">
           <ScrollExpand
             src="/assets/coding-workspace.jpg"
@@ -329,198 +328,187 @@ export default function HomePage() {
             startHeight={52}
             startRadius={24}
             endRadius={0}
-            overlayScrim={0.5}
+            scrollDistance={1.1}
+            holdDistance={0.75}
+            overlayScrim={0.74}
           >
-            <div className="max-w-2xl mx-auto px-4 text-center text-white space-y-2">
-              <p className="font-mono-code text-xs uppercase tracking-widest text-sky-400">
-                {PROFILE.name} &bull; {PROFILE.location}
-              </p>
-              <p className="text-sm sm:text-base text-slate-200">
-                {t.hero.headline}
-              </p>
-            </div>
-          </ScrollExpand>
-        </section>
-
-        {/* ================= HERO SECTION ================= */}
-        <section className="relative overflow-hidden border-b border-slate-200 dark:border-[#13203D]">
-          <ParticlesBackground />
-          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
-            <div className="lg:col-span-7 space-y-6 pointer-events-auto">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300 text-xs font-medium">
-                <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-                <ShinyText text={t.hero.badge} speed={3} />
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2.5 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-400">
-                  <span>
-                    {t.hero.greeting}{' '}
-                    <GradientText
-                      colors={['#f8fafc', '#38bdf8', '#2563eb', '#f8fafc']}
-                      animationSpeed={5}
-                      className="font-bold inline-block"
-                    >
-                      {PROFILE.name}
-                    </GradientText>
-                  </span>
-                  <RotatingText
-                    texts={ROLE_ROTATIONS[lang]}
-                    mainClassName="px-2.5 py-0.5 bg-blue-600 text-white rounded-md font-semibold text-xs sm:text-sm overflow-hidden"
-                    staggerDuration={0.02}
-                    rotationInterval={2600}
-                    splitBy="characters"
-                  />
+            <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-sky-400/35 bg-[#02050E]/70 backdrop-blur-sm text-sky-300 text-xs font-medium">
+                  <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+                  <ShinyText text={t.hero.badge} speed={3} />
                 </div>
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                  <BlurText
-                    key={`${lang}-hero-headline`}
-                    text={t.hero.headline}
-                    delay={70}
-                    animateBy="words"
-                    direction="bottom"
-                  />
-                </h1>
-              </div>
 
-              <p className="max-w-prose text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                {t.hero.summary}
-              </p>
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5 text-sm sm:text-base font-medium text-slate-300">
+                    <span>
+                      {t.hero.greeting}{' '}
+                      <GradientText
+                        colors={['#f8fafc', '#38bdf8', '#2563eb', '#f8fafc']}
+                        animationSpeed={5}
+                        className="font-bold inline-block"
+                      >
+                        {PROFILE.name}
+                      </GradientText>
+                    </span>
+                    <RotatingText
+                      texts={ROLE_ROTATIONS[lang]}
+                      mainClassName="px-2.5 py-1 bg-blue-600 text-white rounded-md font-semibold text-xs sm:text-sm leading-normal overflow-hidden"
+                      staggerDuration={0.02}
+                      rotationInterval={2600}
+                      splitBy="characters"
+                    />
+                  </div>
+                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                    <BlurText
+                      key={`${lang}-hero-headline`}
+                      text={t.hero.headline}
+                      delay={70}
+                      animateBy="words"
+                      direction="bottom"
+                    />
+                  </h1>
+                </div>
 
-              {/* CTA Buttons with BorderGlow */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Magnet>
+                <p className="max-w-prose text-sm sm:text-base text-slate-200 leading-relaxed">
+                  {t.hero.summary}
+                </p>
+
+                {/* CTA Buttons with BorderGlow */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Magnet>
+                    <BorderGlow
+                      backgroundColor="#1d4ed8"
+                      glowColor="205 95 65"
+                      colors={['#38bdf8', '#60a5fa', '#2563eb']}
+                      borderRadius={10}
+                      glowRadius={22}
+                    >
+                      <a
+                        href="#projects"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold"
+                      >
+                        <span>{t.hero.ctaProjects}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </BorderGlow>
+                  </Magnet>
+
                   <BorderGlow
-                    backgroundColor="#1d4ed8"
-                    glowColor="205 95 65"
-                    colors={['#38bdf8', '#60a5fa', '#2563eb']}
+                    backgroundColor="#050A18"
+                    glowColor="205 90 60"
+                    colors={['#38bdf8', '#2563eb', '#1e40af']}
                     borderRadius={10}
-                    glowRadius={22}
+                    glowRadius={20}
                   >
                     <a
-                      href="#projects"
-                      className="inline-flex items-center gap-2 px-5 py-3 text-white text-sm font-semibold"
+                      href={PROFILE.cvUrl}
+                      download="CV_Andi_Muhammad_Nugua.pdf"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-slate-100 text-sm font-semibold"
                     >
-                      <span>{t.hero.ctaProjects}</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <Download className="w-4 h-4 text-sky-400" />
+                      <span>{t.hero.ctaCv}</span>
                     </a>
                   </BorderGlow>
-                </Magnet>
 
-                <BorderGlow
-                  backgroundColor={dark ? '#050A18' : '#ffffff'}
-                  glowColor="205 90 60"
-                  colors={['#38bdf8', '#2563eb', '#1e40af']}
-                  borderRadius={10}
-                  glowRadius={20}
-                >
-                  <a
-                    href={PROFILE.cvUrl}
-                    download="CV_Andi_Muhammad_Nugua.pdf"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-slate-800 dark:text-slate-100 text-sm font-semibold"
+                  <BorderGlow
+                    backgroundColor="#050A18"
+                    glowColor="205 90 60"
+                    colors={['#38bdf8', '#2563eb', '#1e40af']}
+                    borderRadius={10}
+                    glowRadius={18}
                   >
-                    <Download className="w-4 h-4 text-sky-500 dark:text-sky-400" />
-                    <span>{t.hero.ctaCv}</span>
-                  </a>
-                </BorderGlow>
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-200"
+                    >
+                      <span>{t.hero.ctaContact}</span>
+                    </a>
+                  </BorderGlow>
+                </div>
 
-                <BorderGlow
-                  backgroundColor={dark ? '#050A18' : '#ffffff'}
-                  glowColor="205 90 60"
-                  colors={['#38bdf8', '#2563eb', '#1e40af']}
-                  borderRadius={10}
-                  glowRadius={18}
-                >
+                <div className="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm text-slate-300">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-sky-400" />
+                    {PROFILE.location}
+                  </span>
                   <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200"
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors"
                   >
-                    <span>{t.hero.ctaContact}</span>
+                    <GithubIcon className="w-4 h-4" />
+                    <span>{PROFILE.githubHandle}</span>
                   </a>
-                </BorderGlow>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                    <span>{PROFILE.linkedinHandle}</span>
+                  </a>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-sky-500 dark:text-sky-400" />
-                  {PROFILE.location}
-                </span>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>{PROFILE.githubHandle}</span>
-                </a>
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                  <span>{PROFILE.linkedinHandle}</span>
-                </a>
+              {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
+              <div className="lg:col-span-5 hidden sm:flex flex-col items-center max-w-full">
+                <div className="w-full max-w-[285px] flex justify-center">
+                  <OfficialReflectiveCard
+                    webcam={false}
+                    theme="dark"
+                    tint="#dbeafe"
+                    metalness={0.85}
+                    roughness={0.3}
+                    blurStrength={6}
+                    shine={1}
+                    glare={0.5}
+                    bevel={3}
+                    width={285}
+                    height={375}
+                    radius={20}
+                  >
+                    <div className="flex flex-col justify-between h-full w-full">
+                      <div className="flex items-center justify-between text-[11px] font-mono-code">
+                        <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold">
+                          DEV PASS
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-sky-400">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+                          ACTIVE
+                        </span>
+                      </div>
+
+                      <div className="mx-auto w-36 h-44 rounded-xl overflow-hidden border border-white/20 shadow-lg my-1">
+                        <img
+                          src={PROFILE.avatarUrl}
+                          alt={PROFILE.name}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+
+                      <div className="text-center">
+                        <h3 className="font-display font-bold text-base tracking-tight text-white">
+                          {PROFILE.name}
+                        </h3>
+                        <p className="text-xs text-sky-400 font-medium mt-0.5">
+                          {t.hero.role}
+                        </p>
+                        <p className="text-[11px] text-slate-300 mt-0.5">{PROFILE.location}</p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2 mt-1 border-t border-white/15 text-[11px] font-mono-code text-slate-300">
+                        <span>@{PROFILE.githubHandle}</span>
+                        <span>TELKOM UNIV</span>
+                      </div>
+                    </div>
+                  </OfficialReflectiveCard>
+                </div>
               </div>
             </div>
-
-            {/* Hero Official ReactBits ReflectiveCard with IMG_4555.JPG */}
-            <div className="lg:col-span-5 flex flex-col items-center pointer-events-auto max-w-full">
-              <div className="w-full max-w-[300px] flex justify-center">
-                <OfficialReflectiveCard
-                  webcam={false}
-                  theme={dark ? 'dark' : 'light'}
-                  tint="#dbeafe"
-                  metalness={0.85}
-                  roughness={0.3}
-                  blurStrength={6}
-                  shine={1}
-                  glare={0.5}
-                  bevel={3}
-                  width={300}
-                  height={400}
-                  radius={20}
-                >
-                  <div className="flex flex-col justify-between h-full w-full">
-                    <div className="flex items-center justify-between text-[11px] font-mono-code">
-                      <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold">
-                        DEV PASS
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-sky-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-                        ACTIVE
-                      </span>
-                    </div>
-
-                    <div className="mx-auto w-40 h-48 rounded-xl overflow-hidden border border-white/20 shadow-lg my-2">
-                      <img
-                        src={PROFILE.avatarUrl}
-                        alt={PROFILE.name}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-
-                    <div className="text-center">
-                      <h3 className="font-display font-bold text-base tracking-tight">
-                        {PROFILE.name}
-                      </h3>
-                      <p className="text-xs text-sky-400 font-medium mt-0.5">
-                        {t.hero.role}
-                      </p>
-                      <p className="text-[11px] opacity-70 mt-0.5">{PROFILE.location}</p>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-white/15 text-[11px] font-mono-code opacity-80">
-                      <span>@{PROFILE.githubHandle}</span>
-                      <span>TELKOM UNIV</span>
-                    </div>
-                  </div>
-                </OfficialReflectiveCard>
-              </div>
-            </div>
-          </div>
+          </ScrollExpand>
         </section>
 
         {/* ================= OFFICIAL REACTBITS LOGO LOOP ================= */}
