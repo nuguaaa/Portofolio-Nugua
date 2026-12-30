@@ -8,12 +8,10 @@ const LatticeLoader = dynamic(() => import('@/components/LatticeLoader'), { ssr:
 const SlideCommit = dynamic(() => import('@/components/SlideCommit'), { ssr: false });
 
 const FLUID_EASE = [0.16, 1, 0.3, 1];
+const CURTAIN_DELAYS = [0, 0.07, 0.14, 0.04];
 
 /**
- * Fluid Midnight Navy Splash Screen:
- * 1. Logo fades in smoothly
- * 2. Nugua.dev glides down below the logo
- * 3. LatticeLoader spins until ready, then crossfades smoothly into SlideCommit
+ * Choreographed Midnight Navy Splash Screen with staggered split-curtain slide-up exit.
  */
 export default function SplashScreen({
   visible,
@@ -40,7 +38,6 @@ export default function SplashScreen({
 
   useEffect(() => {
     if (ready && step === 2) {
-      // Let LatticeLoader visibly spin before marking done and swapping to SlideCommit
       const tDone = setTimeout(() => setLoaderDone(true), 1400);
       const tNext = setTimeout(() => setStep(3), 2000);
       return () => {
@@ -61,11 +58,30 @@ export default function SplashScreen({
         <motion.div
           key="splash-screen"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.03, filter: 'blur(8px)' }}
-          transition={{ duration: 0.85, ease: FLUID_EASE }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#02050E] text-white px-6"
+          exit={{ opacity: 1 }}
+          transition={{ duration: 0.95 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center text-white px-6 pointer-events-auto"
         >
-          <div className="flex flex-col items-center gap-5">
+          {/* 4 Split Curtain Panels that slide up with stagger on exit */}
+          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-4 pointer-events-none">
+            {CURTAIN_DELAYS.map((d, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ y: '0%' }}
+                exit={{ y: '-105%' }}
+                transition={{ duration: 0.8, delay: d, ease: FLUID_EASE }}
+                className="h-full w-full bg-[#02050E] border-r border-[#0A1128]/60 last:border-r-0"
+              />
+            ))}
+          </div>
+
+          {/* Foreground Content slides up & fades out first */}
+          <motion.div
+            initial={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -56, scale: 0.95 }}
+            transition={{ duration: 0.45, ease: FLUID_EASE }}
+            className="relative z-10 flex flex-col items-center gap-5"
+          >
             {/* 1. Logo Fade In */}
             <motion.div
               initial={{ opacity: 0, scale: 0.82, filter: 'blur(8px)' }}
@@ -147,7 +163,7 @@ export default function SplashScreen({
                 )}
               </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
